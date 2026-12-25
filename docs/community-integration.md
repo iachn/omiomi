@@ -14,7 +14,16 @@ HTML 页面上的“导出角色包 JSON”导出 UTF-8 数据，主要包含：
   "relationships": {},
   "memory": [],
   "eventLog": [],
-  "integration": {"mergeKey": "agent.id"}
+  "integration": {
+    "mergeKey": "agent.id",
+    "visualAssets": {
+      "manifest": "demo/character-assets.json",
+      "portrait": "demo/assets/miou-portrait.png",
+      "spriteSheet": "demo/assets/miou-poses.png",
+      "sleep": "demo/assets/miou-sleep.png",
+      "pacingSide": "demo/assets/miou-side.png"
+    }
+  }
 }
 ```
 
@@ -22,7 +31,9 @@ HTML 页面上的“导出角色包 JSON”导出 UTF-8 数据，主要包含：
 
 `agent.id` 是稳定角色标识；`state.position` 的百分比坐标只对本 Demo 的地图有效，社区需要建立自己的坐标映射。`relationships` 当前可用显示名作为键，社区应统一迁移为其他 agent 的稳定 ID，并为每一对角色分别保存亲密度、关系定位和最近互动。`memory` 为角色短期记忆，`eventLog` 为事件记录；新记录包含模拟日、模拟时间及记录先后。过去的旧记录可能缺少日号，不能可靠倒推出真实日期。
 
-JSON 只包含数据，不含 HTML、地图图片或逻辑。仓库中的单角色 Demo 使用 `demo/assets/miou-portrait.png` 等相对路径；移动或分享页面时须同时携带 `demo/assets/`。单人版使用独立的浏览器本地存档，不导入此前双人版的其他角色数据。
+JSON 只包含数据和资源路径，不含 HTML、图片或逻辑。仓库中的单角色 Demo 使用 `demo/assets/miou-portrait.png` 等相对路径；移动或分享页面时须同时携带 `demo/assets/`。单人版使用独立的浏览器本地存档，不导入此前双人版的其他角色数据。旧 JSON 没有最新视觉资源信息，请在最新版演示中重新导出。
+
+**睡姿对接：**米欧使用独立的 `demo/assets/miou-sleep.png`，仰面且头朝床头。旧 `miou-poses.png` 中的侧躺帧不是最新版睡姿。队友需要把该图片一并复制到自己的项目，在角色 `state.pose === "sleeping"` 时使用它，并按社区地图中的床方向对齐；仅导入 JSON 不会自动修改其他项目的渲染代码。裁剪坐标、侧面踱步图及其余动作见 [视觉动作说明](visual-actions.md) 和 [资源清单](../demo/character-assets.json)。
 
 ## 建议团队共同确定的接口
 

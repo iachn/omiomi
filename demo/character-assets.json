@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "miou.visual-assets/1",
+  "agentId": "miou-grocery-owner-001",
+  "assetBase": "demo/assets/",
+  "notes": "路径相对于仓库根目录；这是图片和姿态说明，不是通用引擎插件。社区需根据自己的地图和渲染器接入。",
+  "portrait": "miou-portrait.png",
+  "spriteSheet": {
+    "file": "miou-poses.png",
+    "cropCoordinates": "源图片像素，顺序为 x, y, width, height",
+    "poses": {
+      "standing": [0, 105, 210, 490],
+      "walkingFrame1": [232, 105, 210, 490],
+      "walkingFrame2": [462, 105, 210, 490],
+      "reading": [700, 155, 215, 440],
+      "eating": [945, 155, 215, 440],
+      "using": [1600, 125, 320, 460],
+      "waving": [1920, 105, 250, 490]
+    },
+    "important": "原动作图中的侧躺帧是旧素材；睡觉请使用下方 sleep 资源。"
+  },
+  "sleep": {
+    "file": "miou-sleep.png",
+    "crop": [188, 56, 572, 1568],
+    "description": "仰面睡觉，头朝上、身体沿床的方向；图片含枕头和被子。根据社区床的方向整体旋转。",
+    "anchor": "根据床的位置对齐；不是站立角色的脚底锚点"
+  },
+  "pacing": {
+    "file": "miou-side.png",
+    "crop": [328, 68, 536, 1192],
+    "description": "面向右侧的侧身形象；向左时水平镜像。角色在店内向右两步、向左两步循环 10 游戏分钟。",
+    "mirrorForLeft": true
+  }
+}

@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>过日子 · 米欧 / 角色代理 Demo</title>
+<style>
+:root{--ink:#26311e;--paper:#f7f0df;--cream:#fffaf0;--moss:#55633e;--orange:#d87539;--gold:#d9aa55;--line:#d9c9a9;--purple:#7b55c7}*{box-sizing:border-box}body{margin:0;background:#e9ddc5;color:#30332a;font-family:"Microsoft YaHei",system-ui,sans-serif}.top{padding:23px 5vw 19px;background:var(--ink);color:#fff7e6;display:flex;justify-content:space-between;align-items:end;gap:16px}.eyebrow{color:#e6b45e;font-size:12px;letter-spacing:2px}.top h1{font-size:27px;margin:5px 0 0}.top p{margin:0;color:#d6ddc6;font-size:13px;max-width:500px}.shell{max-width:1420px;margin:auto;padding:24px 5vw 48px}.banner{background:#fff7e7;border:1px solid #d4b778;border-left:7px solid var(--orange);padding:12px 16px;margin-bottom:20px;font-size:14px}.grid{display:grid;grid-template-columns:330px minmax(0,1fr) 315px;gap:18px}.card{background:rgba(255,250,240,.9);border:1px solid var(--line);box-shadow:0 4px 0 rgba(61,47,27,.08);border-radius:8px;padding:16px}.portrait{padding:0;overflow:hidden;position:relative;min-height:430px;background:#fff3df}.portrait img{width:100%;height:430px;object-fit:cover;object-position:center top;image-rendering:auto;display:block}.portrait .tag{position:absolute;left:14px;bottom:13px;background:#28301f;color:#fff8e9;padding:8px 11px;border-radius:3px;font-weight:bold}.section-title{font-size:13px;letter-spacing:1.5px;color:var(--moss);font-weight:bold;margin:0 0 10px;text-transform:uppercase}.identity h2{font-size:25px;margin:0}.role{color:var(--orange);font-weight:bold;margin:5px 0 12px}.quote{border-left:3px solid var(--gold);padding-left:10px;font-size:14px;line-height:1.6}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#e7ebd5;color:#3b4a2e;border-radius:99px;padding:4px 8px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{border:1px solid #e1d6bf;background:#fffdf7;padding:8px;border-radius:5px}.stat label{font-size:11px;color:#776f60;display:block}.stat b{font-size:20px;color:var(--ink)}.bar{height:5px;background:#e6dfd1;border-radius:5px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--moss)}.stat.wealth b{font-size:17px;color:#a0572d}.wide{grid-column:span 3}.wide b{font-size:15px}.today{margin-top:15px;border-top:1px dashed var(--line);padding-top:12px}.today strong{display:block;color:var(--orange);font-size:17px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.actions button,.primary,button{font:inherit;border:0;border-radius:4px;cursor:pointer}.actions button{background:var(--ink);color:#fff8e8;padding:9px 4px;font-size:13px}.actions button:hover,.primary:hover{background:var(--orange)}.mainhead{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}.mainhead h2{margin:0;font-size:20px}.clock{font-family:monospace;font-size:16px;color:var(--orange);font-weight:bold}.timeline{display:grid;gap:7px}.event{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid #e4dac8;background:#fffdf6;border-radius:5px;font-size:13px}.event.active{border-left:5px solid var(--orange);background:#fff3de}.event small{color:#776e60}.event b{font-size:14px}.delta{font-size:12px;color:#576743;white-space:nowrap}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:18px 0 12px}.tabs button{background:transparent;padding:7px 8px;color:#716754;font-size:13px}.tabs button.on{color:var(--orange);border-bottom:3px solid var(--orange);font-weight:bold}.pane{display:none}.pane.on{display:block}.memory{padding:9px 0;border-bottom:1px dashed #ded0b8;font-size:13px;line-height:1.45}.memory time{font-size:11px;color:#847966;margin-right:8px}.inventory{display:grid;grid-template-columns:1fr 1fr;gap:7px}.item{padding:8px;background:#edf0df;border-radius:4px;font-size:13px;display:flex;justify-content:space-between}.right h3{margin:0 0 9px}.relation{background:#fffdf6;border-left:4px solid var(--purple);padding:10px;margin:8px 0;font-size:13px}.relation em{float:right;font-style:normal;color:var(--purple);font-weight:bold}.right p{font-size:13px;line-height:1.55}.primary{width:100%;padding:10px;background:var(--moss);color:white;margin-top:10px}.secondary{width:100%;padding:9px;background:#e8dcc2;color:#493d2a;margin-top:8px}.modal{position:fixed;inset:0;background:#202a20aa;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal.show{display:flex}.modalbox{background:#fffaf0;width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:8px;padding:22px;box-shadow:0 20px 60px #111}.modalbox h2{margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.formgrid label{font-size:12px;color:#655d51}.formgrid input,.formgrid textarea{width:100%;margin-top:4px;padding:8px;border:1px solid #cbbd9e;background:#fffdf7;border-radius:4px;font:inherit}.formgrid textarea{height:72px}.modalfooter{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.modalfooter button{padding:9px 14px}.log{font-size:12px;max-height:120px;overflow:auto;color:#625b50;background:#f3ead8;padding:8px;border-radius:4px}.foot{margin-top:20px;font-size:12px;color:#756c5c}.hide{display:none}@media(max-width:1050px){.grid{grid-template-columns:300px 1fr}.right{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:15px}.right .card{margin:0}}@media(max-width:700px){.top{align-items:start;flex-direction:column}.grid{display:block}.card{margin-bottom:14px}.right{display:block}.right .card{margin-bottom:14px}.formgrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.wide{grid-column:span 2}.event{grid-template-columns:62px 1fr}.event .delta{grid-column:2}.portrait img{height:360px}}
+.maphead{display:flex;justify-content:space-between;align-items:end;margin:18px 0 8px}.maphead h3{margin:0;font-size:18px}.maphint{font-size:12px;color:#756c5c}.world{position:relative;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,58px);border:5px solid #4b5937;border-radius:5px;overflow:hidden;background:#a9c68a;outline:1px solid #d1bd89;user-select:none}.tile{border:1px solid rgba(65,95,49,.17);background:radial-gradient(#c9d99d 1px,transparent 1px);background-size:8px 8px}.road{background:#d6b487;position:absolute;opacity:.95}.road.h{left:0;right:0;top:46%;height:17%}.road.v{top:0;bottom:0;left:46%;width:14%}.place{position:absolute;border:2px solid #4d3c2d;border-radius:4px;color:#fff9e8;text-align:center;font-size:11px;font-weight:bold;text-shadow:1px 1px #463629;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 -7px rgba(0,0,0,.14),0 2px 0 rgba(0,0,0,.2)}.place:hover{filter:brightness(1.15);transform:translateY(-1px)}.store{left:8%;top:10%;width:31%;height:32%;background:#b56238}.home{left:59%;top:8%;width:28%;height:29%;background:#826449}.basement{left:59%;top:39%;width:21%;height:17%;background:#5c4d66}.plaza{left:9%;top:63%;width:25%;height:24%;background:#78945a}.diner{left:61%;top:64%;width:29%;height:24%;background:#c38c4e}.agentdot{position:absolute;z-index:3;width:28px;height:38px;background-image:url('assets/miou-portrait.png');background-size:90px auto;background-position:center 7%;background-repeat:no-repeat;background-color:#f9d9a7;border:2px solid #fff8df;border-radius:50% 50% 42% 42%;box-shadow:0 2px 0 #3a3926;transition:left .25s ease,top .25s ease;pointer-events:none}.agentlabel{position:absolute;z-index:3;background:#29331f;color:#fff8dd;padding:2px 5px;border-radius:2px;font-size:10px;transform:translate(-22%,3px);transition:left .25s ease,top .25s ease;pointer-events:none}@media(max-width:700px){.world{grid-template-rows:repeat(5,48px)}.maphint{max-width:130px;text-align:right}.place{font-size:10px}}
+.idlebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#e8edd9;padding:10px;margin-bottom:12px;font-size:13px}.idlebar button{background:#55633e;color:white;padding:7px 12px}.rooms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.room{border:5px solid #725039;background:#d8ba88;padding:10px;min-height:245px;box-shadow:inset 0 0 0 3px #f0ddaf}.room.homeview{background:#d7c39b}.room h4{margin:0 0 8px;background:#654533;color:#fff4d9;padding:5px;font-size:13px}.fixtures{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.fixture{min-height:48px;background:#eee0b8;border:2px solid #ae8a5f;box-shadow:inset 0 -4px #d6bd91;padding:6px;font-size:12px}.fixture b{display:block;color:#62412d}.fixture small{font-size:10px;color:#75624b}.room.active-room{outline:3px solid #db974e}.roomnote{font-size:11px;color:#604a35;line-height:1.5;margin-top:7px}@media(max-width:600px){.rooms{grid-template-columns:1fr}}
+.rooms{display:none}.world{display:block;height:auto;aspect-ratio:5/3}.world>.tile,.world>.road,.world>.place,.world>.agentdot,.world>.agentlabel{display:none}.world canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.mapbuttons{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 14px}.mapbuttons button{background:#e8dcc2;color:#493d2a;padding:6px 9px;font-size:12px}
+.shell{max-width:1680px;padding-left:3vw;padding-right:3vw}.grid{grid-template-columns:210px minmax(620px,1fr) 245px}.portrait{min-height:0}.portrait img{height:275px;object-fit:cover}.identity h2{font-size:21px}.identity .quote{font-size:12px}.world{max-height:none}@media(max-width:1100px){.grid{grid-template-columns:200px minmax(0,1fr)}}@media(max-width:700px){.grid{display:block}.portrait img{height:240px}}
+.mapviewport{overflow-x:auto;max-width:100%}.mapviewport .world{min-width:1000px}.mapscrollhint{font-size:12px;color:#756c5c;margin:5px 0}.recordbar{background:#f1eadb;border:1px solid #d5c4a7;border-radius:5px;padding:10px;margin:12px 0;font-size:12px}.recordcontrols{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.recordcontrols button{background:#55633e;color:white;padding:7px 10px}.recordcontrols button:disabled{background:#c5bca9;color:#777;cursor:not-allowed}.recordcontrols select{max-width:260px;padding:5px}.recordbar small{display:block;color:#756c5c;margin-top:7px}.recordbar video{width:min(100%,500px);display:block;margin:10px 0}.recordbar a{color:#98602d;font-weight:bold}
+</style>
+</head>
+<body>
+<header class="top"><div><div class="eyebrow">过日子 / DIGITAL COMMUNITY AGENT</div><h1>米欧的杂货铺 · 巡检修复版</h1></div><p>一个可独立运行、可导出并接入社区的角色包 demo。没有替米欧预设其他居民；互动对象在接入总社区后由系统注入。</p></header>
+<main class="shell"><div class="banner">参考 generative agents 的“记忆 → 反思 → 规划 → 行动”思路：下面的每次操作都会改变米欧状态，并写入可导出的事件与记忆。</div>
+<div class="grid">
+<aside>
+<section class="card portrait"><img src="assets/miou-portrait.png" alt="米欧，复古像素风杂货铺老板" onerror="this.style.display='none';document.getElementById('portraitFallback').classList.remove('hide')"><div id="portraitFallback" class="hide" style="padding:50px 24px;font-size:15px;line-height:1.7">请将角色图片放在本 HTML 同目录，并在代码中把 <code>portraitImage</code> 改为图片文件名。</div><div class="tag">米欧 · 杂货铺老板</div></section>
+<section class="card identity"><div class="section-title">角色档案</div><h2 id="name">米欧</h2><div class="role" id="occupation">杂货铺老板 / 夜间药水师</div><p class="quote" id="bio">白天经营生活用品，夜晚在地下室制作魔法药水。表面冷淡而可靠，对“需求”有近乎固执的回应。</p><div class="chips" id="traits"><span class="chip">边界感强</span><span class="chip">务实</span><span class="chip">隐秘的善意</span></div><button class="primary" onclick="openEditor()">编辑角色设定</button></section>
+</aside>
+<section class="card">
+<div class="mainhead"><div><div class="section-title">此刻的米欧</div><h2>日常状态与行动计划</h2></div><div class="clock" id="clock">09:00</div></div>
+<div class="idlebar"><button id="idleToggle" onclick="toggleIdle()">暂停挂机</button><button onclick="stepOnce()">单步 +10分钟</button><span id="idleStatus">挂机中</span><label>运行速度 <select id="clockSpeed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option><option value="60">60×</option><option value="600">600×</option><option value="3600">3600×</option></select></label><label><input type="checkbox" id="animationEnabled" checked> 显示动作动画</label><label>调整时间 <input type="time" id="timeChoice" value="09:00"></label><button onclick="setClock()">设置时间</button><label>连续测试 <input type="number" id="testDays" min="1" max="30" value="1" style="width:50px"> 天</label><button id="batchButton" onclick="runDays()">运行多日</button><button onclick="resetDemo()">重置模拟</button><small>1× 时现实 1 秒＝游戏 1 秒，时钟连续显示，日程与数值每 10 游戏分钟结算一次；米欧走一格约需 1 游戏秒。快进会同步加快时钟和行走；暂停时停止走路，单步推进 10 游戏分钟，多日测试使用相同的模拟规则。</small></div>
+<p style="font-size:12px;color:#756c5c">挂机时米欧会按下方时间表自动行动；08:00 巡检五个货架，每个停留 5 游戏分钟。</p><div id="simulationReport" role="status" style="font-size:12px;color:#5b6749;margin:4px 0 10px"></div>
+<section class="recordbar" aria-label="录屏功能"><div class="recordcontrols"><strong>● 录屏</strong><label>录制范围 <select id="recordScope"><option value="screen">选择屏幕、窗口或浏览器标签页</option><option value="map">仅录制游戏地图</option></select></label><button id="recordStart" type="button">开始录制</button><button id="recordStop" type="button" disabled>停止录制</button><span id="recordStatus" role="status">未录制</span></div><div id="recordPreview" hidden><video id="recordVideo" controls playsinline></video><a id="recordDownload" download="guorizi-recording.webm">下载录屏</a></div><small>仅录制画面，不录制声音。浏览器可能会要求你选择并授权共享画面。</small></section>
+<div class="rooms"><div class="room" id="storeRoom"><h4>🏪 杂货铺 · 白天营业</h4><div class="fixtures"><div class="fixture"><b>🍞 零食饮品区</b><small>酒、派、薯片与巧克力</small></div><div class="fixture"><b>🧥 服装配饰区</b><small>外套、鞋帽、配饰</small></div><div class="fixture"><b>🧼 日常用品区</b><small>清洁、家具与书籍</small></div><div class="fixture"><b>📻 数码产品区</b><small>手机、电脑与音响</small></div><div class="fixture"><b>🎊 节庆用品区</b><small>彩灯、面具和贺卡</small></div><div class="fixture"><b>🧾 收银台与入口</b><small>篮子架、今日商品展示</small></div></div><div class="roomnote">货架深处藏着地下室入口；销售达标后，戒指会在夜晚激活。</div></div><div class="room homeview" id="homeRoom"><h4>⌂ 米欧的家 · 铺子附近</h4><div class="fixtures"><div class="fixture"><b>🛋 客厅与阅读区</b><small>沙发、小桌和满满的书架</small></div><div class="fixture"><b>🍳 厨房与餐厅</b><small>灶台、餐桌、椅子和冰箱</small></div><div class="fixture"><b>🚿 卫生间</b><small>洗手台、马桶、淋浴间</small></div><div class="fixture"><b>🛏 卧室</b><small>床和床头柜</small></div><div class="fixture"><b>📚 私人物品</b><small>戒指、账本、魔法研究书</small></div><div class="fixture"><b>🧪 秘密地下室</b><small>夜晚可研究与制作药水</small></div></div><div class="roomnote">米欧把房间收拾得井井有条，也为自己留下安静独处的地方。</div></div></div>
+<div class="maphead"><div><div class="section-title">米欧的生活半径</div><h3 id="locationName">杂货铺</h3></div><div class="maphint">下方按钮前往地点<br>或用方向键移动</div></div>
+<div class="mapscrollhint">地图较大时，可在地图区域横向滚动查看右侧住宅与食堂。</div><div class="mapviewport"><div class="world" id="world" aria-label="米欧居住的街区地图" tabindex="0">
+  <canvas id="scene" width="1600" height="960" aria-label="俯视像素街区，包含杂货铺、家与街道"></canvas>
+  <div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div>
+  <div class="road h"></div><div class="road v"></div>
+  <button class="place store" onclick="goPlace('store')">🏪<span>米欧杂货铺</span></button><button class="place home" onclick="goPlace('home')">⌂<span>米欧的家</span></button><button class="place basement" onclick="goPlace('basement')">◈<span>地下室</span></button><button class="place plaza" onclick="goPlace('plaza')">♣<span>小广场</span></button><button class="place diner" onclick="goPlace('diner')">☕<span>餐馆街角</span></button>
+  <div class="agentdot" id="agentdot" aria-label="米欧的位置"></div><div class="agentlabel" id="agentlabel">米欧</div>
+</div></div>
+<div class="mapbuttons"><button onclick="goPlace('store')">前往杂货铺</button><button onclick="goPlace('home')">前往家</button><button onclick="openBasement()">在收银台旁敲击三下</button><button onclick="leaveBasement()">返回杂货铺</button><button onclick="goPlace('plaza')">前往广场</button><button onclick="goPlace('diner')">前往餐馆</button></div>
+<div class="stats" id="stats"></div><p id="mealStatus" style="font-size:13px;color:#655d51"></p><label style="font-size:13px">选择出售商品 <select id="productChoice" style="max-width:75%;padding:6px"></select></label>
+<div class="today"><div class="section-title">当前意图</div><strong id="intent">整理货架，接待今天需要帮助的人。</strong><span id="condition" style="font-size:13px">白天营业 · 体力尚可</span></div>
+<div class="actions"><button onclick="act('rest')">坐下休息</button><button onclick="act('sell')">出售商品</button><button onclick="act('talk')">与居民交谈</button><button onclick="act('eat')">吃一餐</button><button onclick="act('read')">阅读研究</button><button onclick="act('make')">制作药水</button><button onclick="act('sleep')">回家睡觉</button><button onclick="act('organize')">整理货架</button><button onclick="act('wave')">挥手</button></div>
+<div class="actions"><button onclick="act('think')">站立思考</button><button onclick="act('inspect')">查看货架</button><button onclick="act('pace')">来回踱步</button><button onclick="act('bookkeeping')">记账</button><button onclick="act('research')">研究配方</button><button onclick="act('restock')">进货所选商品</button><button onclick="act('tool')">使用工具</button><button onclick="act('sickRest')">卧床休养</button><button onclick="act('take')">拿取 / 放下</button></div><p id="actionProgress" style="font-size:12px;color:#756c5c">当前没有进行中的手动动作</p>
+<div class="timeline" id="timeline"></div>
+<div class="tabs"><button class="on" data-pane="mem">短期记忆</button><button data-pane="bag">随身与库存</button><button data-pane="rules">行动规则</button></div>
+<div class="pane on" id="mem"><small>按记录先后排列，最新在最上；手动调整时间会保留原来的记录。</small><div id="memories"></div></div><div class="pane" id="bag"><div class="inventory" id="inventory"></div></div><div class="pane" id="rules"><p style="font-size:13px;line-height:1.7">白天出售普通商品；18:00 结算白天销售，达到 6 件才激活戒指并获得 5 点魔力。20:00–22:00 制作药水，22:00 后才可进行夜间交易。属性受各自值域限制，心情与关系影响倾向，不直接替代选择。</p></div>
+</section>
+<aside class="right"><section class="card"><div class="section-title">社区接口（占位）</div><h3>关系与互动</h3><p>导出后，社区可以把已有居民写入 <code>relationships</code>；本 demo 也可先以名字创建一条关系。</p><div id="relations"><div class="relation">尚未连接其他角色 <em>0</em></div></div><button class="secondary" onclick="addRelation()">添加 / 更新互动对象</button></section>
+<section class="card"><div class="section-title">代理日志</div><div class="log" id="log"></div><button class="primary" onclick="exportJSON()">导出角色包 JSON</button><button class="secondary" onclick="resetDemo()">重置 demo 状态</button></section><div class="foot">兼容原则：使用稳定的 <code>agent / state / memory / relationships / eventLog</code> 结构；总社区读取时可直接合并 <code>agent.id</code> 与关系 ID。</div></aside>
+</div><section class="card" style="margin-top:22px"><div class="section-title">动作档案 / ACTION PREVIEW</div><h2>米欧的基础动作</h2><p style="font-size:13px;color:#756c5c">这里仅展示动作，不改变时间、库存或角色状态。实际行为请使用上方按钮；社交、治疗和送货需接入对应角色或服务。</p><div id="actionGallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px"></div><p style="font-size:12px;color:#756c5c">时步按 1 时步＝1 游戏小时计算；模拟每步为 10 分钟，6 或 12 分钟的动作在当前精度下分别向上取整为 10 或 20 分钟。</p></section></main>
+<div class="modal" id="modal"><div class="modalbox"><h2>编辑米欧</h2><div class="formgrid"><label>名字<input id="fName"></label><label>职业<input id="fOcc"></label><label>体力（0–100）<input id="fEnergy" type="number" min="0" max="100"></label><label>财富（≥0）<input id="fWealth" type="number" min="0"></label><label>心情（0–100）<input id="fMood" type="number" min="0" max="100"></label><label>健康（0–100）<input id="fHealth" type="number" min="0" max="100"></label><label>个性（用逗号分隔）<input id="fTraits"></label><label>当前意图<input id="fIntent"></label><label style="grid-column:1/-1">角色背景<textarea id="fBio"></textarea></label></div><div class="modalfooter"><button class="secondary" onclick="closeModal()">取消</button><button class="primary" style="width:auto;margin:0" onclick="saveEditor()">保存修改</button></div></div></div>
+<script>
+const seed={schemaVersion:'1.1',agent:{id:'miou-grocery-owner-001',name:'米欧',role:'杂货铺老板 / 夜间药水师',portraitImage:'assets/miou-portrait.png',bio:'白天经营生活用品，夜晚在地下室制作魔法药水。表面冷淡而可靠，对“需求”有近乎固执的回应。',traits:['边界感强','务实','隐秘的善意'],coreConflict:'在回应他人欲望与守住自己的道德边界之间挣扎。'},state:{time:9,energy:90,wealth:1000,mood:70,health:90,magic:5,salesProgress:0,ringActivated:false,intent:'整理货架，接待今天需要帮助的人。',position:{x:24,y:27,place:'store'}},inventory:[{name:'戒指',qty:1,type:'personal'},{name:'账本',qty:1,type:'personal'},{name:'研究魔法的书',qty:1,type:'personal'},{name:'零食饮品',qty:8,type:'stock'},{name:'生活用品',qty:12,type:'stock'},{name:'魔法药水',qty:0,type:'stock'}],relationships:{},memory:[{time:'08:00',text:'完成进货并清点货架；今天要让街坊买到真正需要的东西。'},{time:'07:30',text:'起床、洗漱、早餐。地下室的门锁仍然完好。'}],eventLog:[]};
+seed.state.wealth=100;seed.state.magic=0;
+const catalog=[
+['零食饮品','酒',10,7],['零食饮品','派',8,6],['零食饮品','薯片',2.5,2],['零食饮品','调料',8,6],['零食饮品','巧克力',2,1.5],
+['生活用品','架子',30,20],['生活用品','椅子',15,10],['生活用品','毛巾',4,2],['生活用品','肥皂',4,2],['生活用品','洗洁精',5,4],['生活用品','纸巾',3,1],['生活用品','书籍',8,5],['生活用品','枕头',9,7],['生活用品','闹钟',9,7],['生活用品','台灯',10,8],['生活用品','锅具',10,8],
+['服装配饰','外套',30,25],['服装配饰','鞋子',15,10],['服装配饰','帽子',6,4],['服装配饰','T恤',7,5],['服装配饰','毛衣',15,10],['服装配饰','裙子',10,8],['服装配饰','裤子',8,6],['服装配饰','眼镜',7,6],['服装配饰','耳环',5,4],['服装配饰','项链',8,6],
+['数码产品','手机',85,75],['数码产品','电脑',100,88],['数码产品','电视机',120,100],['数码产品','音响',65,50],
+['节庆用品','彩灯',12,8],['节庆用品','花环',5,3],['节庆用品','烟花',14,12],['节庆用品','气球',1,.5],['节庆用品','面具',3,2],['节庆用品','贺卡',1,.5],
+['魔法药水','砖块扩建药水',10,0],['魔法药水','血条药水',10,0],['魔法药水','轻盈药水',10,0],['魔法药水','染色药水',10,0],['魔法药水','生长药水',10,0]];
+function addCatalog(d){for(const [category,name,price,cost] of catalog){if(!d.inventory.some(item=>item.name===name))d.inventory.push({name,category,price,cost,qty:category==='魔法药水'?0:3,type:category==='魔法药水'?'potion':'stock'});}}
+addCatalog(seed);
+let saved=(localStorage.getItem('miou-inspection-verified-v1')||localStorage.getItem('miou-solo-v2'));let data=JSON.parse(saved||JSON.stringify(seed));if(!data.wealthSeedMigrated){if(saved&&data.state.wealth>=900)data.state.wealth-=900;data.wealthSeedMigrated=true;localStorage.setItem('miou-inspection-verified-v1',JSON.stringify(data))}seed.wealthSeedMigrated=true;addCatalog(data);if(!data.state.position)data.state.position={x:24,y:27,place:'store'};if(!data.state.ringActivated)data.state.magic=0;if(!data.state.routineFixApplied){if(!data.state.enteredBasementTonight)data.state.autoNightDay=0;data.state.routineFixApplied=true}
+const cap=(n,min=0,max=100)=>Math.max(min,Math.min(max,n)); const stamp=()=>{let m=Math.round(data.state.time*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+let counterShakeUntil=0;function animateCounter(){if(Date.now()<counterShakeUntil){drawScene();void 0}else drawScene()}function persist(){localStorage.setItem('miou-inspection-verified-v1',JSON.stringify(data));render()} function note(text){let day=data.state.day||1;data.memory.unshift({day,time:stamp(),text});data.memory=data.memory.slice(0,12);data.eventLog.unshift({at:new Date().toISOString(),day,simulationTime:stamp(),text});}
+function render(){let a=data.agent,s=data.state;drawScene();name.textContent=a.name;occupation.textContent=a.role;bio.textContent=a.bio;traits.innerHTML=a.traits.map(x=>`<span class="chip">${x}</span>`).join('');clock.textContent=stamp();intent.textContent=s.intent;condition.textContent=s.time>=22?'夜间营业 · 戒指'+(s.ringActivated?'已激活':'未激活'):s.time>=20?'地下室工作时段':'白天营业 · '+(s.energy>50?'体力尚可':'需要恢复体力');
+const places={store:{name:'米欧杂货铺',x:24,y:27},home:{name:'米欧的家',x:73,y:23},basement:{name:'地下室入口',x:69,y:49},plaza:{name:'小广场',x:21,y:76},diner:{name:'餐馆街角',x:75,y:76}};let p=s.position;agentdot.style.left=p.x+'%';agentdot.style.top=p.y+'%';agentlabel.style.left=p.x+'%';agentlabel.style.top=(p.y+11)+'%';locationName.textContent=s.scene==='basement'?'秘密地下室':(places[p.place]?.name||'街区巷道');
+mealStatus.textContent='今日用餐：'+(s.mealsEaten||0)+' / '+mealLimit(s.mood)+' 餐 · 心情低于 50 时两餐，低于 25 时一餐';
+const fields=[['体力',Math.round(s.energy*10)/10,'energy'],['财富',s.wealth+' na币','wealth'],['心情',s.mood,'mood'],['健康',s.health,'health'],['魔力',s.magic,'magic'],['日间销售',s.salesProgress+'/6','salesProgress']];stats.innerHTML=fields.map(([n,v,k])=>`<div class="stat ${k==='wealth'?'wealth':''}"><label>${n}</label><b>${v}</b><div class="bar"><i style="width:${k==='wealth'?Math.min(100,s.wealth/20):k==='salesProgress'?Math.min(100,s.salesProgress/6*100):k==='magic'?s.magic*20:s[k]}%"></i></div></div>`).join('')+`<div class="stat wide"><label>戒指 / 地下室权限</label><b>${s.ringActivated?'已激活：今晚可进入地下室':'未激活：白天销售须达 6 件'}</b></div>`;
+const plan=[[0,'00–07','睡觉','恢复体力、健康'],[7,'07–08','起床与早餐','恢复体力'],[8,'08–09','进货、整理货架','体力 −1'],[9,'09–12','杂货铺营业、接待顾客','财富 +，体力 −'],[12,'12–13','午餐与短暂休息','体力 +，心情 +'],[13,'13–17','营业、与居民交流','财富 +，关系变化'],[17,'17–18','检查销量','根据销售调整心情'],[18,'18–19','结算白天销售','判定戒指状态'],[19,'19–20','晚餐、社区自由活动','恢复体力'],[20,'20–22','制作魔法药水','消耗魔力'],[22,'22–23:30','夜间特殊交易或私人活动','属性变化'],[23.5,'23:30–24','回家、洗漱、准备睡觉','恢复状态']]; timeline.innerHTML=plan.map((x,i)=>`<div class="event ${s.time>=x[0]&&s.time<(plan[i+1]?.[0]??24)?'active':''}"><small>${x[1]}</small><b>${x[2]}</b><span class="delta">${x[3]}</span></div>`).join('');memories.innerHTML=data.memory.map(m=>`<div class="memory"><time>${m.day ? "第"+m.day+"天 " : "旧记录 "}${m.time}</time>${m.text}</div>`).join('');inventory.innerHTML=data.inventory.map(x=>`<div class="item"><span>${x.category ? x.category+" · " : ""}${x.name}${x.price!=null ? "<br><small>售价 "+x.price+" / 进价 "+x.cost+" na币</small>" : ""}</span><b>×${x.qty}</b></div>`).join('');relations.innerHTML=Object.entries(data.relationships).length?Object.entries(data.relationships).map(([n,r])=>`<div class="relation">${n} <em>${r.closeness}/100</em><br><small>${r.position} · ${r.lastInteraction||'尚未互动'}</small></div>`).join(''):'<div class="relation">尚未连接其他角色 <em>0</em></div>';if(typeof renderFriend==='function')renderFriend();log.innerHTML=(data.eventLog.length?data.eventLog.slice(0,8).map(x=>`[${x.simulationTime}] ${x.text}`).join('<br>'):'等待第一次行动……');}
+function makeSelected(){let s=data.state,it=data.inventory.find(x=>x.name===productChoice.value&&x.type==='potion');if(!it){alert('请先在商品选择框中选择一种魔法药水。');return}if(s.scene!=='basement'){alert('请先触碰机关进入地下室。');return}let cost=['砖块扩建药水','血条药水'].includes(it.name)?2:1;if(s.time<20||s.time>=22||!s.ringActivated||s.magic<cost){alert('需要在 20:00–22:00 且戒指已激活、魔力足够时制作。');return}let before=s.time;s.magic-=cost;s.energy=cap(s.energy-3);s.mood=cap(s.mood+5);it.qty++;poseBrief('using');note('制作了 '+it.name+'，消耗 '+cost+' 点魔力。');settleTime(before);persist()}
+function sellSelected(){let s=data.state,it=data.inventory.find(x=>x.name===productChoice.value);if(!it)return;if(it.qty<=0){alert('该商品库存不足。');return}if(it.type==='potion'){if(s.time<22){alert('药水须在 22:00 后出售。');return}}else if(s.time<9||s.time>=18){alert('普通商品在 09:00–18:00 出售。');return}let before=s.time;it.qty--;s.wealth+=it.price;poseBrief('using');if(it.type!=='potion'){s.salesProgress++;s.energy=cap(s.energy-1)}note('售出 '+it.name+'，收入 '+it.price+' na币。');settleTime(before);persist()}
+function poseBrief(pose){data.state.pose=pose;render();setTimeout(()=>{if(data.state.pose===pose&&!walking){data.state.pose='standing';persist()}},1600)}
+function mealLimit(mood){return mood<25?1:mood<50?2:3}
+function act(type){if(type==="wave"){poseBrief("waving");note("米欧挥手打了个招呼。");persist();return}if(type==="organize"){poseBrief("using");data.state.energy=cap(data.state.energy-1);note("米欧拿起商品，整理了货架。");persist();return}if(type==="rest"){goPlace("living",()=>{data.state.pose="sitting";data.state.energy=cap(data.state.energy+4);data.state.intent="坐在沙发上休息。";note("米欧坐下来休息。");});return}if(type==="talk"){poseBrief("waving");data.state.mood=cap(data.state.mood+3);note("米欧与居民打招呼并交谈。");persist();return}if(type==="eat"){eatAtTable();return}if(type==="sleep"){sleepAtBed();return}if(type==="read"){goPlace("living",()=>{data.state.pose="reading";data.state.mood=cap(data.state.mood+3);data.state.intent="在客厅坐下阅读。";note("在客厅坐下，读起研究魔法的书。");});return}if(type==="sell"){sellSelected();return}if(type==="make"){makeSelected();return}let s=data.state, before=s.time, x={eat:['吃了一餐，恢复体力和心情。',()=>{if((s.mealsEaten||0)>=mealLimit(s.mood)){alert('今天的用餐次数已达到当前心情对应的上限。');return false}if(s.wealth<10){alert('财富不足 10 na币，暂时无法购买这一餐。');return false}s.wealth-=10;s.energy=cap(s.energy+20);s.mood=cap(s.mood+5);s.mealsEaten=(s.mealsEaten||0)+1;s.time+=.5}],rest:['坐下休息，翻看账本。',()=>{s.energy=cap(s.energy+4);s.time+=.5}],sell:['卖出 1 件普通商品，记入账本。',()=>{if(s.time<9||s.time>=18){alert('普通商品销售计入 09:00–18:00 的日间营业。');return false}if(s.inventory??true){s.wealth+=8;s.salesProgress++;s.energy=cap(s.energy-1);let it=data.inventory.find(x=>x.name==='生活用品');if(it&&it.qty)it.qty--}s.time+=.1}],talk:['主动与一位居民交谈，记下对方的需求。',()=>{s.mood=cap(s.mood+3);s.energy=cap(s.energy-1);s.time+=.3}],read:['阅读研究魔法的书，梳理夜间配方。',()=>{s.mood=cap(s.mood+3);s.time+=1}],make:['制作魔法药水。',()=>{if(s.time<20||s.time>=22){alert('制作时段为 20:00–22:00。');return false}if(!s.ringActivated||s.magic<1){alert('需要激活戒指并保有魔力。');return false}s.magic--;s.energy=cap(s.energy-3);s.mood=cap(s.mood+5);data.inventory.find(x=>x.name==='魔法药水').qty++;s.time+=1}],sleep:['回家睡觉，让今天结束。',()=>{s.energy=cap(s.energy+70);s.health=cap(s.health+5);note('睡过一觉，身体恢复；新的一天仍要面对客人的需要。');return 'skip'}]}[type];if(!x)return;if(x[1]()===false)return;if(x[0])note(x[0]);if(type!=='sleep')settleTime(before);persist()}
+function addRelation(){let n=prompt('输入社区中已有角色的名字：');if(!n)return;let pos=prompt('关系定位（如：顾客、合作、潜在冲突）：','社区居民');if(!pos)return;data.relationships[n]={closeness:data.relationships[n]?.closeness||50,position:pos,lastInteraction:stamp()+' 建立连接'};note('与 '+n+' 建立了社区关系：'+pos+'。');persist()}
+function openEditor(){let a=data.agent,s=data.state;fName.value=a.name;fOcc.value=a.role;fEnergy.value=s.energy;fWealth.value=s.wealth;fMood.value=s.mood;fHealth.value=s.health;fTraits.value=a.traits.join('，');fIntent.value=s.intent;fBio.value=a.bio;modal.classList.add('show')}function closeModal(){modal.classList.remove('show')}function saveEditor(){let a=data.agent,s=data.state;a.name=fName.value.trim()||a.name;a.role=fOcc.value.trim()||a.role;a.bio=fBio.value.trim()||a.bio;a.traits=fTraits.value.split(/[，,]/).map(x=>x.trim()).filter(Boolean);s.energy=cap(+fEnergy.value);s.wealth=Math.max(0,+fWealth.value);s.mood=cap(+fMood.value);s.health=cap(+fHealth.value);s.intent=fIntent.value.trim()||s.intent;note('角色设定被手动修改。');closeModal();persist()}
+function exportJSON(){let out={schemaVersion:data.schemaVersion,exportedAt:new Date().toISOString(),project:'过日子',agent:data.agent,state:data.state,inventory:data.inventory,relationships:data.relationships,memory:data.memory,eventLog:data.eventLog,integration:{mergeKey:'agent.id',notes:'relationships 的键应为社区中其他 agent 的 id 或显示名；导入后可由总社区补全对象。JSON 不包含图像和行为代码；请按仓库根目录路径复制资源并在社区渲染器接入。',visualAssets:{manifest:'demo/character-assets.json',portrait:'demo/assets/miou-portrait.png',spriteSheet:'demo/assets/miou-poses.png',sleep:'demo/assets/miou-sleep.png',pacingSide:'demo/assets/miou-side.png',sleepOrientation:'仰面，头朝床头；随床方向旋转',pacingLeft:'将侧面图片水平镜像'}}};let blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='miou-agent-package.json';l.click();URL.revokeObjectURL(u);note('已导出 JSON 角色包。');persist()}
+function settleTime(before){let s=data.state;if(before<18 && s.time>=18 && !s.settled){s.settled=true;s.nightEvaluable=true;s.enteredBasementTonight=false;s.ringActivated=s.salesProgress>=6;s.magic=s.ringActivated?5:0;note(s.ringActivated?'18:00 结算达标，戒指激活，获得 5 点魔力。':'18:00 结算未达标，魔力为 0。')}if(before<20&&s.time>=20&&s.ringActivated&&!s.counterShaken){s.counterShaken=true;counterShakeUntil=Date.now()+2200;note('20:00 已到，收银台轻轻抖动了几下。');void 0}if(s.time>=24){s.time%=24;s.day=(s.day||1)+1;s.salesProgress=0;s.settled=false;s.mealsEaten=0;note('新的一天开始，日间销售进度重置；昨晚戒指权限保留至 01:00。')}if(before<1&&s.time>=1&&s.time<18){if(s.nightEvaluable&&!s.enteredBasementTonight){s.mood=cap(s.mood-5);note('昨晚没有进入地下室，米欧感到失落，心情 −5。')}s.nightEvaluable=false;s.enteredBasementTonight=false;s.counterShaken=false;s.magic=0;s.ringActivated=false;if(s.scene==='basement'){s.scene='street';s.position={x:25,y:45,place:'store'};note('01:00 地下室关闭，米欧回到杂货铺。')}}}
+function blocked(x,y){let px=x*8,py=y*4.8;if(px<20||px>780||py<25||py>455)return true;if(data.state.scene==='basement')return [[38,82,188,177],[611,82,761,177],[260,99,540,197],[50,269,218,347],[584,259,743,352]].some(([a,b,c,d])=>px>=a&&px<=c&&py>=b&&py<=d);let walls=[[20,35,342,64],[20,35,27,295],[335,35,342,295],[20,280,119,295],[241,280,342,295],[458,35,780,64],[458,35,465,295],[773,35,780,295],[458,280,596,295],[651,280,780,295]];let objects=[[42,76,137,130],[42,155,137,209],[233,70,328,124],[233,130,328,184],[233,190,328,244],[180,115,215,140],[45,245,100,270],[476,74,554,122],[480,137,568,170],[573,129,603,157],[632,70,760,98],[670,118,724,148],[478,199,560,264],[639,197,673,250],[690,202,720,222],[730,201,754,236]];return walls.concat(objects).some(([a,b,c,d])=>px>=a&&px<=c&&py>=b&&py<=d)}
+function traversable(x1,y1,x2,y2){for(let i=1;i<=10;i++)if(blocked(x1+(x2-x1)*i/10,y1+(y2-y1)*i/10))return false;return true} function pathTo(start,end){let key=(x,y)=>x+','+y,sx=Math.round(start.x/5),sy=Math.round(start.y/5),ex=Math.round(end.x/5),ey=Math.round(end.y/5),queue=[[sx,sy]],seen=new Map([[key(sx,sy),null]]);for(let i=0;i<queue.length;i++){let [x,y]=queue[i];if(x===ex&&y===ey){let path=[];for(let k=key(x,y);seen.get(k)!==null;k=seen.get(k)){let [a,b]=k.split(',').map(Number);path.push({x:a*5,y:b*5})}return path.reverse()}for(let [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let a=x+dx,b=y+dy,k=key(a,b);if(a>=1&&a<=19&&b>=1&&b<=19&&!seen.has(k)&&!blocked(a*5,b*5)&&traversable(x*5,y*5,a*5,b*5)){seen.set(k,key(x,y));queue.push([a,b])}}}return null}
+let walking=false;function goPlace(id,onArrival){const places={store:{name:'米欧杂货铺',x:25,y:20},counter:{name:'收银台后方',x:25,y:20},home:{name:'米欧的家',x:75,y:45},living:{name:'家中的客厅阅读区',x:75,y:25},bathroom:{name:'卫生间',x:85,y:55},dining:{name:'餐厅',x:80,y:35},bedroom:{name:'卧室',x:75,y:50},plaza:{name:'小广场',x:20,y:85},diner:{name:'餐馆街角',x:75,y:85}};let t=places[id],s=data.state;if(walking||!t)return false;if(s.scene==='basement'){alert('请先点击返回杂货铺。');return false}let path=pathTo(s.position,t);if(!path){alert('暂时找不到通路，请用方向键调整位置。');return false}walking=true;s.pose='walking';function step(){if(!path.length){s.position.place=['living','bathroom','dining','bedroom'].includes(id)?'home':id;walking=false;s.pose='standing';note('沿街道走到'+t.name+'。');if(onArrival)onArrival();persist();return}let next=path.shift();s.position={...next,place:'lane'};s.energy=cap(s.energy-1);persist();setTimeout(step,150)}step();return true}
+function move(dx,dy){if(walking)return;let p=data.state.position,s=data.state,x=Math.round(p.x/5)*5+dx,y=Math.round(p.y/5)*5+dy;if(blocked(x,y)||!traversable(p.x,p.y,x,y))return;s.position={x,y,place:'lane'};s.pose='walking';s.energy=cap(s.energy-0.2);nextPoseReset=(s.simTick||0)+1;persist()}
+function washThen(next){data.state.intent='前往卫生间洗漱。';goPlace('bathroom',()=>{data.state.pose='washing';data.state.intent='在卫生间洗漱。';note('米欧在卫生间洗漱。');persist();if(next)setTimeout(next,700)})}
+function eatAtTable(after){let s=data.state;if((s.mealsEaten||0)>=mealLimit(s.mood)||s.wealth<10){note(s.wealth<10?'手头的钱不够买饭，这一餐先省下。':'根据当前心情，今天不再安排这一餐。');persist();if(after)after();return}s.intent='前往餐厅吃饭。';goPlace('dining',()=>{s.pose='eating';s.wealth-=10;s.energy=cap(s.energy+20);s.mood=cap(s.mood+5);s.mealsEaten=(s.mealsEaten||0)+1;s.intent='坐在餐桌旁吃饭。';note('坐在餐厅吃了一餐，花费 10 na币。');if(after)setTimeout(()=>{if(s.pose==='eating'&&!walking)after()},4000)})}
+function sleepAtBed(){let s=data.state;s.intent='前往卧室睡觉。';goPlace('bedroom',()=>{s.pose='sleeping';s.intent='躺在卧室的床上睡觉。';note('米欧躺到床上睡觉。')})}
+const iconSheets={clothing:new Image(),household:new Image(),festival:new Image()};iconSheets.clothing.src='assets/clothing-transparent.png';iconSheets.household.src='assets/household-transparent.png';iconSheets.festival.src='assets/festival-potions-transparent.png';Object.values(iconSheets).forEach(img=>img.onload=()=>drawScene());
+const miouSprite=new Image();miouSprite.src='assets/miou-poses.png';miouSprite.onload=()=>drawScene();
+function drawMiou(c,state){let p=state.position,x=p.x*8,y=p.y*4.8,pose=state.pose||'standing';let frames={standing:[0,105,210,490],walking:Math.floor(Date.now()/150)%2?[232,105,210,490]:[462,105,210,490],reading:[700,155,215,440],eating:[945,155,215,440],sleeping:[1175,345,440,245],using:[1600,125,320,460],waving:[1920,105,250,490],sitting:[700,155,215,440],washing:[1600,125,320,460]};let f=frames[pose]||frames.standing;if(pose==='reading'||pose==='sitting'){x=525;y=146}if(pose==='eating'){x=665;y=132}if(pose==='sleeping'){x=520;y=219}let w=pose==='sleeping'?48:30,h=pose==='sleeping'?28:47;if(pose==='sleeping'){c.fillStyle='#eee1cd';c.fillRect(x-11,y-14,22,12);if(miouSprite.complete&&miouSprite.naturalWidth)c.drawImage(miouSprite,0,105,210,165,x-8,y-17,16,13);c.fillStyle='#b7816b';c.fillRect(x-11,y-4,22,25);c.fillStyle='#e7cdb0';c.fillRect(x-11,y-4,22,3)}else if(miouSprite.complete&&miouSprite.naturalWidth)c.drawImage(miouSprite,...f,x-w/2,y-h/2,w,h);else{c.fillStyle='#55402e';c.fillRect(x-5,y-10,12,22)}c.fillStyle='#fff2d4';c.font='bold 11px Microsoft YaHei';c.fillText(state.agentName||'米欧',x-12,y-h/2-3);let words=state.speech||(pose==='sleeping'?'晚安……':pose==='eating'?'先吃饭。':pose==='reading'?'再读一会儿。':state.scene==='basement'?'试试这个配方。':'今天也要好好过日子。');c.font='11px Microsoft YaHei';let bw=Math.min(160,c.measureText(words).width+14),bx=Math.max(3,Math.min(797-bw,x-bw/2)),by=Math.max(3,y-h/2-26);c.fillStyle='#fff9e9';c.fillRect(bx,by,bw,20);c.strokeStyle='#795a3e';c.strokeRect(bx,by,bw,20);c.fillStyle='#3b3329';c.fillText(words,bx+7,by+14)}
+function drawShelfIcons(c,x,y,items){items.forEach((item,i)=>{let [sheet,col,row,total]=item,img=iconSheets[sheet];if(!img.complete||!img.naturalWidth)return;let cellW=img.naturalWidth/total,cellH=img.naturalHeight/2;c.drawImage(img,col*cellW,row*cellH,cellW,cellH,x+4+(i%6)*14,y+4+Math.floor(i/6)*23,14,21)})}
+function drawScene(){if(data.state.scene==='basement'){drawBasement();return}const c=document.getElementById('scene').getContext('2d');c.setTransform(2,0,0,2,0,0);c.imageSmoothingEnabled=false;const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}, text=(t,x,y,color='#fff5d9',size=12)=>{c.fillStyle=color;c.font='bold '+size+'px Microsoft YaHei';c.fillText(t,x,y)},tile=(x,y,w,h,base,line)=>{rect(x,y,w,h,base);for(let a=x;a<x+w;a+=16)for(let b=y;b<y+h;b+=16){rect(a,b,15,1,line);rect(a,b,1,15,line)}};
+tile(0,0,800,480,'#91b46d','#9dc47a');tile(0,302,800,80,'#d9bc8e','#c9aa78');tile(365,0,70,480,'#d9bc8e','#c9aa78');
+// 街区石砖、野花与花圃，保持可通行范围与碰撞规则一致。
+for(let y=305;y<380;y+=12)for(let x=2;x<800;x+=28){let xx=x+((Math.floor(y/12)%2)*14);rect(xx,y,26,10,'#bea77d');rect(xx+1,y+1,24,8,'#dac7a1');rect(xx+4,y+3,5,1,'#eddbb4')}
+for(let x=369;x<432;x+=14)for(let y=3;y<302;y+=12){let yy=y+((Math.floor(x/14)%2)*6);rect(x,yy,12,10,'#b7a282');rect(x+1,yy+1,10,8,'#d6c5a3')}
+for(let i=0;i<52;i++){let x=(i*127+17)%795,y=390+(i*19)%86;if((x>46&&x<224)||(x>540&&x<695))continue;rect(x,y,2,6,'#4d8c55');rect(x-2,y,5,3,['#f4df9b','#e6a9ae','#f5e9df','#bb9ed1'][i%4])}
+for(let i=0;i<9;i++){let x=22+i*35;rect(x,17,25,11,'#477c43');rect(x+2,12,21,9,'#699e58');rect(x+6,10,4,3,'#e6a7c0')}
+for(let i=0;i<8;i++){let x=12+(i*113)%780,y=385+(i%2)*38;rect(x+11,y+23,10,20,'#80543a');rect(x,y,34,27,'#4f864b');rect(x+5,y-7,25,18,'#699d59');rect(x+4,y+4,6,5,'#86b96a')}
+// 两间屋采用剖面视角：墙内即为可见的家具与货架。
+rect(20,35,322,260,'#59402f');tile(27,59,308,228,'#cfa476','#bf9063');rect(27,42,308,22,'#a85f40');text('米欧杂货铺',132,58);rect(120,280,120,13,'#e8cd96');rect(120,287,120,14,'#e8cd96');
+const shelf=(x,y,color)=>{rect(x,y,95,54,'#67432e');rect(x+4,y+4,87,46,'#b27d4c');rect(x+5,y+26,85,4,'#6d4731');};
+shelf(42,76,'#d35f4f');shelf(42,155,'#b98fb3');shelf(233,70,'#bc9b5a');shelf(233,130,'#84a65d');shelf(233,190,'#c87852');text('零食饮品',53,139,'#5b3927',10);text('服装配饰',53,218,'#5b3927',10);text('日常用品',240,128,'#5b3927',10);text('数码产品',240,188,'#5b3927',10);text('节庆用品',240,248,'#5b3927',10);
+drawShelfIcons(c,42,76,Array.from({length:5},(_,i)=>['household',i,0,8]));drawShelfIcons(c,42,155,[...Array.from({length:7},(_,i)=>['clothing',i,0,7]),...Array.from({length:3},(_,i)=>['clothing',i,1,7])]);drawShelfIcons(c,233,70,[...Array.from({length:3},(_,i)=>['household',i+5,0,8]),...Array.from({length:8},(_,i)=>['household',i,1,8])]);drawShelfIcons(c,233,130,Array.from({length:4},(_,i)=>['clothing',i+3,1,7]));drawShelfIcons(c,233,190,Array.from({length:6},(_,i)=>['festival',i,0,6]));
+let shake=Date.now()<counterShakeUntil?Math.round(Math.sin(Date.now()/65)*5):0;rect(180+shake,115,35,25,'#6b4730');rect(182+shake,111,31,17,'#d9a166');rect(190+shake,105,17,12,'#565451');text('收银台',181+shake,153,'#513c29',10);rect(46,248,52,18,'#815e3a');for(let i=0;i<3;i++){rect(49+i*16,239,13,14,'#d7b578');rect(52+i*16,235,7,5,'#a27b4a')}text('自取篮架',47,281,'#513c29',10);
+rect(458,35,322,260,'#59402f');tile(465,59,308,228,'#d7b98d','#c6a578');rect(465,42,308,22,'#82614c');text('米欧的家',580,58);rect(596,280,55,14,'#e8cd96');rect(605,287,35,14,'#e8cd96');rect(618,65,5,210,'#a77a54');rect(466,180,308,5,'#a77a54');
+// 书架、沙发、小桌；厨房、餐桌；床、浴室。
+shelf(476,74,'#879f6a');rect(480,144,92,27,'#698069');rect(485,137,82,20,'#9bb197');rect(558,137,10,30,'#5b6c58');rect(573,133,30,24,'#a36e44');rect(579,129,18,8,'#e0be85');text('客厅 · 阅读',488,178,'#5d402d',10);
+rect(632,75,130,23,'#9e7150');rect(637,70,33,27,'#e5dfcc');rect(642,75,8,8,'#5f5c52');rect(653,75,8,8,'#5f5c52');rect(681,70,28,27,'#b2c9c4');rect(688,76,14,11,'#668e93');rect(731,68,29,55,'#e7e2ce');rect(738,92,3,7,'#77766d');rect(670,123,54,25,'#a47148');rect(679,118,35,23,'#e1b97f');rect(660,126,8,19,'#7a563c');rect(727,126,8,19,'#7a563c');text('厨房 · 餐厅',655,174,'#5d402d',10);
+rect(478,199,82,65,'#76523c');rect(483,203,72,53,'#f2e7ca');rect(486,207,67,17,'#fff8e7');rect(485,227,68,25,'#b7816b');rect(565,216,27,31,'#a8754d');rect(568,211,22,8,'#deb27a');text('卧室',496,278,'#5d402d',10);
+rect(639,197,34,53,'#d6e3dc');rect(644,202,24,34,'#9ec2c4');rect(690,202,30,20,'#f7f2df');rect(700,206,12,9,'#a5c3c4');rect(730,205,24,31,'#f1edda');rect(734,201,16,7,'#d9d7c9');text('卫生间',674,277,'#5d402d',10);
+rect(58,407,82,38,'#b8925d');rect(67,412,64,25,'#d9bf8c');rect(177,408,42,24,'#99724a');rect(183,403,30,17,'#ddc391');text('街心小广场',50,398,'#344d31',12);rect(550,399,137,58,'#9c6041');rect(558,392,121,14,'#7d4031');rect(571,417,30,30,'#ddc6a1');rect(629,416,32,22,'#dfd8b2');text('餐馆街角',582,386,'#344d31',12);
+if(data.state.time>=18||data.state.time<7){rect(0,0,800,480,'rgba(20,27,59,.44)');rect(180,115,35,19,'rgba(255,211,118,.25)');rect(735,70,22,18,'rgba(255,215,117,.3)');text('☾ 夜晚',718,28,'#f0d98e',13)}drawMiou(c,data.state);if(typeof drawFriend==='function')drawFriend(c);
+}
+function openBasement(){let s=data.state;if(s.scene==='basement')return;let x=s.position.x*8,y=s.position.y*4.8;if(x<120||x>245||y<70||y>160){alert('请先走到杂货铺收银台旁，再敲击三下。');return}if(!s.ringActivated||!(s.time>=20||s.time<1)){alert('收银台没有反应。需当晚结算达标且处于 20:00 至次日 01:00。');return}s.pose='using';note('米欧用戒指在收银台旁轻敲三下，听见了隐秘的机关声。');persist();setTimeout(()=>{if(!s.ringActivated||!(s.time>=20||s.time<1)){s.pose='standing';persist();return}if(!confirm('机关已经打开。要进入地下室吗？')){s.pose='standing';persist();return}s.scene='basement';s.enteredBasementTonight=true;if(idleRunning)toggleIdle();s.pose='standing';s.position={x:50,y:75,place:'basement'};s.intent='触碰机关，进入地下室。';note('米欧打开入口，进入地下室。');persist()},600)}
+function leaveBasement(){let s=data.state;if(s.scene!=='basement'){alert('米欧现在不在地下室。');return}s.scene='street';s.position={x:25,y:45,place:'store'};s.intent='从地下室回到杂货铺。';note('米欧关上地下室的门，回到杂货铺。');persist()}
+function drawBasement(){let c=document.getElementById('scene').getContext('2d');c.setTransform(2,0,0,2,0,0);c.imageSmoothingEnabled=false;const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)},t=(v,x,y,col='#eee3c2',size=14)=>{c.fillStyle=col;c.font='bold '+size+'px Microsoft YaHei';c.fillText(v,x,y)};r(0,0,800,480,'#312d3e');for(let y=36;y<470;y+=24)for(let x=20;x<780;x+=32){r(x,y,31,23,(Math.floor(x/32)+Math.floor(y/24))%2?'#625a62':'#696168');r(x,y,31,2,'#504b57')}r(20,20,760,46,'#403746');r(20,20,760,8,'#82717e');t('米欧的秘密地下室',315,50,'#f1dfa9',18);
+function shelf(x,y,title,colors){r(x,y,150,95,'#403039');r(x+6,y+6,138,80,'#8a694f');for(let row=0;row<2;row++){r(x+7,y+40+row*37,136,6,'#503a32');for(let i=0;i<6;i++){r(x+13+i*21,y+12+row*37,13,25,colors[(i+row)%colors.length]);r(x+16+i*21,y+8+row*37,7,5,'#dfc5a3')}}t(title,x+37,y+112)}
+shelf(38,82,'魔法原料架',['#7fbc99','#a786bd','#d2b16a','#82aab8']);shelf(611,82,'药水陈列架',['#e594a4','#91c2c1','#bda3da','#d7c276']);drawShelfIcons(c,630,105,Array.from({length:5},(_,i)=>['festival',i,1,5]));
+r(260,110,280,114,'#4d3c38');r(269,99,262,98,'#967452');r(282,112,85,60,'#c7a27a');r(297,123,54,40,'#443c49');r(302,128,44,29,'#6d9689');r(316,116,12,13,'#d8b878');r(409,128,85,45,'#593c40');r(416,133,71,33,'#9f7671');r(430,112,14,20,'#c1aacb');r(458,112,14,20,'#8bbec3');t('制作台 · 坩埚与药瓶',315,215);
+r(50,269,168,78,'#765942');r(59,276,150,55,'#b08a63');r(70,286,34,28,'#d3bb91');r(108,287,25,24,'#6b5a78');r(139,285,46,30,'#d5b077');t('研究书桌与账本',75,366);
+r(584,266,159,86,'#654637');r(591,259,145,66,'#b18154');r(605,270,24,36,'#b68dcc');r(636,276,22,30,'#95b9a4');r(672,272,45,29,'#d6bd8c');t('夜间交易柜台',616,371);
+r(327,373,145,74,'#4e443f');r(336,380,127,58,'#7c6c58');for(let j=0;j<5;j++)r(344,386+j*10,110,3,'#b49b76');t('↑ 返回杂货铺',343,464);
+drawMiou(c,data.state)}
+let idleRunning=true;
+function autoNight(){let s=data.state,day=s.day||1;if(!idleRunning||walking||s.scene==='basement'||!s.ringActivated||s.time<20||s.time>=22||s.autoNightDay===day)return;s.autoNightDay=day;s.intent='前往收银台，准备打开地下室。';let started=goPlace('counter',()=>{if(!s.ringActivated||s.time>=22)return;s.pose='using';s.intent='用戒指敲击收银台，打开机关。';note('米欧走到收银台旁，敲击机关。');persist();setTimeout(()=>{if(!s.ringActivated||s.time>=22)return;s.scene='basement';s.enteredBasementTonight=true;s.position={x:50,y:75,place:'basement'};s.pose='using';s.intent='在地下室制作药水。';let potion=data.inventory.find(x=>x.name==='轻盈药水');if(potion&&s.magic>=1){potion.qty++;s.magic--;s.energy=cap(s.energy-3);s.mood=cap(s.mood+5);note('米欧进入地下室，制作了一瓶轻盈药水。')}persist()},800)});if(!started){note('米欧暂时找不到通往收银台的路。');persist()}}
+function intentAtTime(s){let h=s.time;return h<7?'回家睡觉，恢复体力。':h<8?'起床洗漱，准备早餐。':h<9?'整理货架，准备营业。':h<12?'在杂货铺营业，接待顾客。':h<13?'午间用餐与休息。':h<17?'继续营业，与街坊交流。':h<18?'检查销量，准备结算。':h<19?(s.ringActivated?'结算达标，戒指已经激活。':'结算销售，确认戒指状态。'):h<20?'晚餐与社区自由活动。':h<22?(s.ringActivated?'可以前往收银台触碰机关。':'未达销售目标，今晚休息或研究。'):h<23.5?'夜间营业或自由活动。':'回家洗漱，准备睡觉。'}
+function setClock(){let v=timeChoice.value;if(!/^\d\d:\d\d$/.test(v)){alert('请选择时间。');return}let parts=v.split(':').map(Number),s=data.state,before=s.time,target=parts[0]+parts[1]/60;if(target<before){s.time=target;if(target>=1&&target<20){s.ringActivated=false;s.magic=0;if(s.scene==='basement'){s.scene='street';s.position={x:25,y:20,place:'store'}}}note('手动调整时间至 '+v+'；不会补算跳过的日程。')}else{s.time=target;settleTime(before);note('手动调整时间至 '+v+'；不会补算跳过的日程。')}routineKey='';s.intent=intentAtTime(s);if(idleRunning)toggleIdle();persist()}
+function toggleIdle(){idleRunning=!idleRunning;idleToggle.textContent=idleRunning?'暂停挂机':'继续挂机';idleStatus.textContent=idleRunning?'挂机中':'已暂停 · 时间停止'}
+function autoHour(hour){let s=data.state;
+if(hour>=1&&hour<=7&&s.pose==='sleeping'){s.energy=cap(s.energy+10)}
+if(hour>=9&&hour<18&&hour!==12&&s.position.place==='store'&&!walking){s.intent='在收银台营业，接待街坊。';let stock=data.inventory.filter(x=>x.type==='stock'&&x.price!=null&&x.qty>0);if(stock.length&&s.energy>0){let it=stock[Math.floor(simRandom()*stock.length)];it.qty--;s.wealth+=it.price;s.salesProgress++;s.energy=cap(s.energy-1);note('顾客买走了 '+it.name+'，收入 '+it.price+' na币。')}else note('店里暂时缺货或体力不足，米欧在柜台歇一歇。')}
+if(hour===18)s.intent=s.ringActivated?'戒指激活了，今晚可以研究药水。':'今天未达目标，晚上先休息。';
+if(hour===20){s.intent=s.ringActivated?'戒指已激活，可以走到收银台旁触碰机关。':'戒指未激活，今晚无法打开地下室。';note(s.intent)}
+if(hour===22){s.intent='夜间营业或独自阅读。';if(s.scene==='basement'&&s.ringActivated){let p=data.inventory.find(x=>x.type==='potion'&&x.qty>0);if(p){p.qty--;s.wealth+=p.price;note('夜间售出 '+p.name+'，收入 '+p.price+' na币。')}}}
+}
+let routineKey='';function reconcileRoutine(){let s=data.state,h=s.time,day=s.day||1;if(walking)return;let segment=h<7||h>=23?'sleep':h<8?'morning':h<12?'work':h<13?'lunch':h<18?'work2':h<19?'settle':h<20?'dinner':h<22?'night':'late';let key=day+':'+segment;if(routineKey===key)return;if(s.scene==='basement'&&segment!=='night'&&segment!=='late'){s.scene='street';s.position={x:25,y:20,place:'store'};note('米欧离开地下室，继续日常活动。')}routineKey=key;if(segment==='sleep'){if(s.pose!=='sleeping')washThen(sleepAtBed)}else if(segment==='morning')washThen(eatAtTable);else if(segment==='work'||segment==='work2'||segment==='settle'){s.intent=segment==='settle'?'在收银台结算今天的营业。':'前往收银台，准备营业。';goPlace('store',()=>{s.intent=segment==='settle'?'在收银台结算营业。':'站在收银台后营业。'})}else if(segment==='lunch'||segment==='dinner')eatAtTable();else if(segment==='night'&&!s.ringActivated)goPlace('living',()=>{s.pose='reading';s.intent='今晚无法进入地下室，在客厅阅读。'});else if(segment==='late'&&s.scene!=='basement')goPlace('living',()=>{s.pose='reading';s.intent='夜里在客厅阅读。'})}
+window.addEventListener('keydown',e=>{let m={ArrowUp:[0,-5],ArrowDown:[0,5],ArrowLeft:[-5,0],ArrowRight:[5,0]}[e.key];if(m&&!modal.classList.contains('show')){e.preventDefault();move(...m)}});
+function resetDemo(){if(confirm('重置所有本地修改与记忆？')){data=JSON.parse(JSON.stringify(seed));persist()}}productChoice.innerHTML=catalog.map(([category,name,price])=>'<option value='+JSON.stringify(name)+'>'+category+' · '+name+'（'+price+' na币）</option>').join('');document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.pane).classList.add('on')});render();
+</script><script>
+/* 连续地图：位置与障碍统一使用 800 × 480 的逻辑坐标。 */
+const sleepSprite=new Image();sleepSprite.src='assets/miou-sleep.png';sleepSprite.onload=()=>{drawScene();if(typeof paintActionGallery==='function')paintActionGallery()};
+const grassTexture=new Image();grassTexture.src='assets/grass-pixel.png';grassTexture.onload=()=>drawScene();
+if(data.state.layoutVersion!==2){data.state.position={x:30,y:15,place:'store'};data.state.pose='standing';data.state.scene='street';data.state.layoutVersion=2;localStorage.setItem('miou-inspection-verified-v1',JSON.stringify(data))}
+blocked=function(x,y){let px=x*8,py=y*4.8;if(px<10||px>790||py<15||py>465)return true;if(data.state.scene==='basement')return [[38,82,188,177],[611,82,761,177],[260,99,540,197],[50,269,218,347],[584,259,743,352]].some(([a,b,c,d])=>px>=a&&px<=c&&py>=b&&py<=d);
+let walls=[[20,35,450,55],[20,35,28,328],[442,35,450,328],[20,320,179,328],[261,320,450,328],[515,35,780,55],[515,35,523,253],[772,35,780,253],[515,245,639,253],[681,245,780,253]];
+let furniture=[[35,100,170,160],[35,190,170,255],[295,75,435,135],[295,150,435,210],[295,225,435,285],[200,88,250,105],[50,275,120,300],[530,70,555,105],[670,65,730,105],[530,155,600,175],[650,150,755,175]];
+return walls.concat(furniture).some(([a,b,c,d])=>px>=a&&px<=c&&py>=b&&py<=d)};
+goPlace=function(id,onArrival){let places={store:{name:'杂货铺收银台',x:30,y:15},counter:{name:'收银台后方',x:30,y:15},home:{name:'米欧的家',x:80,y:40},living:{name:'客厅阅读区',x:70,y:40},bathroom:{name:'卫生间',x:70,y:25},dining:{name:'厨房餐厅',x:90,y:40},bedroom:{name:'卧室',x:90,y:25},plaza:{name:'社区道路',x:45,y:75},diner:{name:'失味食堂',x:75,y:85}};let t=places[id],s=data.state;if(walking||!t)return false;if(s.scene==='basement'){alert('请先返回杂货铺。');return false}let path=pathTo(s.position,t);if(!path){note('暂时找不到通往'+t.name+'的路。');return false}walking=true;s.pose='walking';function step(){if(!path.length){s.position.place=['living','bathroom','dining','bedroom'].includes(id)?'home':id;walking=false;s.pose='standing';note('到达'+t.name+'。');if(onArrival)onArrival();persist();return}let n=path.shift();s.position={...n,place:'lane'};s.energy=cap(s.energy-1);persist();setTimeout(step,150)}step();return true};
+drawMiou=function(c,s){let x=s.position.x*8,y=s.position.y*4.8,p=s.pose||'standing';let frames={standing:[0,105,210,490],walking:!document.getElementById('animationEnabled').checked?[0,105,210,490]:(Math.floor(Date.now()/150)%2?[232,105,210,490]:[462,105,210,490]),reading:[700,155,215,440],eating:[945,155,215,440],using:[1600,125,320,460],washing:[1600,125,320,460],waving:[1920,105,250,490],sitting:[700,155,215,440]};if(p==='reading'||p==='sitting'){x=565;y=170}if(p==='eating'){x=704;y=193}if(p==='sleeping'){x=698;y=85;if(sleepSprite.complete&&sleepSprite.naturalWidth)c.drawImage(sleepSprite,188,56,572,1568,x-10,y-22,20,42);else{c.fillStyle='#f6eedc';c.fillRect(x-14,y-19,28,15);if(miouSprite.complete&&miouSprite.naturalWidth)c.drawImage(miouSprite,0,105,210,165,x-10,y-22,20,15);c.fillStyle='#9b716b';c.fillRect(x-14,y-4,28,25);c.fillStyle='#e5d2b6';c.fillRect(x-14,y-4,28,4)}}else if(miouSprite.complete&&miouSprite.naturalWidth){c.drawImage(miouSprite,...(frames[p]||frames.standing),x-15,y-27,30,48)}else{c.fillStyle='#55402e';c.fillRect(x-5,y-10,12,22)}let words=typeof speechForState==='function'?speechForState(s):(s.speech||'今天也要好好过日子。');c.font='11px Microsoft YaHei';let bw=Math.min(160,c.measureText(words).width+14),bx=Math.max(2,Math.min(798-bw,x-bw/2)),by=Math.max(2,y-52);c.fillStyle='#fff9e9';c.fillRect(bx,by,bw,19);c.strokeStyle='#795a3e';c.strokeRect(bx,by,bw,19);c.fillStyle='#3b3329';c.fillText(words,bx+7,by+13)};
+drawScene=function(){if(data.state.scene==='basement'){drawBasement();return}let c=document.getElementById('scene').getContext('2d');c.setTransform(2,0,0,2,0,0);c.imageSmoothingEnabled=false;let r=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)},txt=(text,x,y,color='#4f3624',size=11)=>{c.fillStyle=color;c.font='bold '+size+'px Microsoft YaHei';c.fillText(text,x,y)};
+if(grassTexture.complete&&grassTexture.naturalWidth)c.drawImage(grassTexture,0,0,800,480);else r(0,0,800,480,'#63914c');
+// 一条连续的石砖路连接商店、住宅、餐馆。
+r(175,320,90,67,'#b59164');r(175,345,505,42,'#bd986a');r(630,240,55,140,'#bd986a');r(580,370,75,40,'#bd986a');
+for(let y=345;y<387;y+=9)for(let x=176;x<680;x+=18){r(x+(Math.floor(y/9)%2)*8,y,16,8,'#d6b487');r(x+1+(Math.floor(y/9)%2)*8,y+1,12,1,'#e8c99b')}
+function room(x,y,w,h){r(x,y,w,h,'#593b29');r(x+7,y+19,w-14,h-26,'#c99e70');for(let yy=y+22;yy<y+h-10;yy+=16){r(x+8,yy,w-16,1,'#b48a5d');for(let xx=x+16;xx<x+w-10;xx+=32)r(xx+(yy%32?8:0),yy,1,15,'#b48a5d')}r(x+8,y+6,w-16,13,'#93543a')}
+room(20,35,430,293);r(180,320,80,9,'#d6b487');txt('米欧杂货铺',184,51,'#fff1ce',12);
+function rack(x,y,title,items){r(x,y,135,60,'#513626');r(x+4,y+4,127,52,'#b28052');r(x+5,y+29,125,3,'#65442e');items.forEach(([sheet,col,row,total],i)=>{let im=iconSheets[sheet];if(im.complete&&im.naturalWidth){let cw=im.naturalWidth/total,ch=im.naturalHeight/2;c.drawImage(im,col*cw,row*ch,cw,ch,x+5+(i%6)*21,y+2+Math.floor(i/6)*28,20,27)}});txt(title,x+3,y+70,'#493020',11)}
+let clothing=[...Array.from({length:7},(_,i)=>['clothing',i,0,7]),...Array.from({length:3},(_,i)=>['clothing',i,1,7])],household=[...Array.from({length:3},(_,i)=>['household',i+5,0,8]),...Array.from({length:8},(_,i)=>['household',i,1,8])];
+rack(35,100,'数码产品区',Array.from({length:4},(_,i)=>['clothing',i+3,1,7]));rack(35,190,'服装配饰区',clothing);rack(295,75,'生活用品区',household);rack(295,150,'零食饮品区',Array.from({length:5},(_,i)=>['household',i,0,8]));rack(295,225,'节庆用品区',Array.from({length:6},(_,i)=>['festival',i,0,6]));
+let shake=document.getElementById('animationEnabled').checked&&Date.now()<counterShakeUntil?Math.round(Math.sin(Date.now()/65)*4):0;r(200+shake,88,50,17,'#603d2b');r(202+shake,83,46,15,'#d3a36d');r(217+shake,77,17,10,'#343b40');txt('收银台',208+shake,119);r(50,280,72,16,'#87643d');for(let i=0;i<4;i++){r(54+i*15,272,12,13,'#d1aa72');r(57+i*15,269,6,3,'#76502d')}txt('篮子架',57,309);
+room(515,35,265,218);r(640,245,40,9,'#d6b487');txt('米欧的家',610,51,'#fff1ce',12);r(645,56,4,180,'#986b48');r(523,140,249,4,'#986b48');
+// 左上卫生间、右上卧室、左下客厅、右下厨房餐厅。
+r(530,70,25,35,'#dbe5db');r(533,74,19,22,'#9fc2c2');r(570,80,22,16,'#f6f1dc');txt('卫生间',544,133);r(670,65,60,40,'#70523d');r(674,68,52,33,'#efe1cb');r(674,83,52,18,'#a8766e');txt('卧室',680,133);
+r(530,155,70,20,'#647f68');r(533,151,64,15,'#a3b69c');r(605,155,20,18,'#a3764f');r(527,200,52,22,'#684c3b');for(let i=0;i<5;i++)r(530+i*9,203,6,15,['#b77462','#d6b675','#79958d'][i%3]);txt('客厅 · 阅读',535,238);
+r(650,150,105,18,'#a87750');r(655,153,24,12,'#e2dcd0');r(687,153,22,12,'#a7c5be');r(735,148,19,30,'#eee5d2');r(675,185,52,24,'#976643');r(680,181,42,19,'#e2bb83');r(664,185,9,16,'#624632');r(733,185,9,16,'#624632');txt('厨房 · 餐厅',655,238);
+// 右下方是未来可与社区衔接的餐馆占位地点。
+r(535,398,230,68,'#704b35');r(541,405,218,54,'#c29563');r(541,398,218,10,'#924a38');r(555,421,55,21,'#86613e');r(560,417,45,15,'#dfbd86');r(640,420,55,21,'#86613e');r(645,416,45,15,'#dfbd86');r(714,410,30,37,'#7f5134');txt('社区餐馆',611,464,'#fff3d6',12);
+for(let i=0;i<9;i++){let x=30+i*48;r(x,3,28,15,'#315e37');r(x+4,0,21,13,'#548a45');r(x+8,3,4,3,'#e8a9b4')}for(let i=0;i<4;i++){let x=455+i*14;r(x,275,9,20,'#496c34');r(x-3,270,15,10,'#7caa56')}
+if(data.state.time>=18||data.state.time<7)r(0,0,800,480,'rgba(20,27,59,.35)');drawMiou(c,data.state);if(typeof drawFriend==='function')drawFriend(c);
+};
+render();
+
+
+
+
+</script><script>
+(() => {
+  const start=document.getElementById('recordStart'),stop=document.getElementById('recordStop');
+  const scope=document.getElementById('recordScope'),status=document.getElementById('recordStatus');
+  const preview=document.getElementById('recordPreview'),video=document.getElementById('recordVideo'),download=document.getElementById('recordDownload');
+  let recorder=null,stream=null,parts=[],previewUrl=null,timer=null,startedAt=0;
+  const resetControls=()=>{start.disabled=false;stop.disabled=true;scope.disabled=false;clearInterval(timer);timer=null};
+  function stopRecording(){if(recorder&&recorder.state!=='inactive')recorder.stop()}
+  start.addEventListener('click',async()=>{
+    if(recorder&&recorder.state!=='inactive')return;
+    if(typeof MediaRecorder==='undefined'){status.textContent='此浏览器不支持录屏，请使用新版 Chrome 或 Edge。';return}
+    start.disabled=true;scope.disabled=true;status.textContent='正在准备录制……';
+    try{
+      if(scope.value==='map'){
+        const canvas=document.getElementById('scene');
+        if(typeof canvas.captureStream!=='function')throw new Error('此浏览器不支持地图录制，请使用屏幕录制或新版浏览器。');
+        stream=canvas.captureStream(30);
+      }else{
+        if(!navigator.mediaDevices||typeof navigator.mediaDevices.getDisplayMedia!=='function')throw new Error('当前页面无法请求屏幕共享，请在新版 Chrome 或 Edge 中打开，或选择仅录制游戏地图。');
+        stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+      }
+      const options=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(x=>MediaRecorder.isTypeSupported(x));
+      recorder=options?new MediaRecorder(stream,{mimeType:options}):new MediaRecorder(stream);
+      parts=[];
+      recorder.addEventListener('dataavailable',e=>{if(e.data&&e.data.size)parts.push(e.data)});
+      recorder.addEventListener('error',()=>{status.textContent='录制发生错误，请停止后重新尝试。'});
+      recorder.addEventListener('stop',()=>{
+        clearInterval(timer);stream?.getTracks().forEach(track=>track.stop());
+        const type=recorder.mimeType||'video/webm';const file=new Blob(parts,{type});
+        if(!file.size){status.textContent='未生成有效画面，请重新录制。';resetControls();return}
+        if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);
+        video.src=previewUrl;download.href=previewUrl;download.download='guorizi-recording.'+(type.includes('mp4')?'mp4':'webm');
+        preview.hidden=false;status.textContent='录制完成，可预览并下载。';resetControls();
+      });
+      stream.getVideoTracks().forEach(track=>track.addEventListener('ended',stopRecording));
+      recorder.start(1000);startedAt=Date.now();stop.disabled=false;status.textContent='录制中 · 00:00';
+      timer=setInterval(()=>{const seconds=Math.floor((Date.now()-startedAt)/1000);status.textContent='录制中 · '+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')},1000);
+    }catch(error){stream?.getTracks().forEach(track=>track.stop());stream=null;recorder=null;status.textContent=error.name==='NotAllowedError'?'未授权共享，录制没有开始。':(error.message||'无法启动录制。');resetControls()}
+  });
+  stop.addEventListener('click',stopRecording);
+  window.addEventListener('beforeunload',()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();stream?.getTracks().forEach(track=>track.stop());if(previewUrl)URL.revokeObjectURL(previewUrl)});
+})();
+
+</script><script>
+/* 一个模拟步固定为十分钟；动画与墙钟不参与资源结算。 */
+let routeJob=null,batchMode=false,batchCancel=false,simAccumulator=data.state.clockFraction||0,walkAccumulator=0,birdAccumulator=0,gamePendingMs=0,lastClockSecond=-1,lastWallTime=performance.now(),nextPoseReset=null;
+const persistNormal=persist;
+persist=function(){if(!batchMode)persistNormal()};
+function simRandom(){let s=data.state;s.randomSeed=(Math.imul(s.randomSeed??20261224,1664525)+1013904223)>>>0;return s.randomSeed/4294967296}
+const placesV2={store:{name:'杂货铺收银台',x:30,y:15},counter:{name:'收银台后方',x:30,y:15},home:{name:'米欧的家',x:80,y:40},living:{name:'客厅阅读区',x:70,y:40},bathroom:{name:'卫生间',x:70,y:25},dining:{name:'厨房餐厅',x:90,y:40},bedroom:{name:'卧室',x:90,y:25},plaza:{name:'社区道路',x:45,y:75},diner:{name:'社区餐馆',x:75,y:85}};
+goPlace=function(id,onArrival){let target=placesV2[id],s=data.state;if(walking||!target)return false;if(s.scene==='basement'){if(!batchMode)alert('请先返回杂货铺。');return false}let path=pathTo(s.position,target);if(!path){note('暂时找不到通往'+target.name+'的路。');return false}walking=true;s.pose='walking';routeJob={id,target,path,onArrival};return true};
+function advanceRoute(){if(!routeJob)return;let s=data.state,job=routeJob;if(job.path.length){let p=job.path.shift();s.position={...p,place:'lane'};s.energy=cap(s.energy-1/12)}if(!job.path.length){s.position.place=['living','bathroom','dining','bedroom'].includes(job.id)?'home':job.id;walking=false;routeJob=null;s.pose='standing';note('到达'+job.target.name+'。');if(job.onArrival)job.onArrival()}}
+washThen=function(next){data.state.intent='前往卫生间洗漱。';return goPlace('bathroom',()=>{data.state.pose='washing';data.state.intent='在卫生间洗漱。';note('米欧在卫生间洗漱。');if(next)next()})};
+eatAtTable=function(after){let s=data.state;if((s.mealsEaten||0)>=mealLimit(s.mood)||s.wealth<10){note(s.wealth<10?'手头的钱不够买饭，这一餐先省下。':'根据当前心情，今天不再安排这一餐。');if(after)after();return false}s.intent='前往餐厅吃饭。';return goPlace('dining',()=>{s.pose='eating';s.wealth-=10;s.energy=cap(s.energy+20);s.mood=cap(s.mood+5);s.mealsEaten=(s.mealsEaten||0)+1;s.intent='坐在餐桌旁吃饭。';note('坐在餐厅吃了一餐，花费 10 na币。');if(after)after()})};
+sleepAtBed=function(){let s=data.state;s.intent='前往卧室睡觉。';return goPlace('bedroom',()=>{s.pose='sleeping';s.intent='躺在卧室的床上睡觉。';note('米欧躺到床上睡觉。')})};
+poseBrief=function(pose){data.state.pose=pose;nextPoseReset=(data.state.simTick||0)+1};
+autoNight=function(){let s=data.state,day=s.day||1;if(walking||s.scene==='basement'||!s.ringActivated||s.time<20||s.time>=22||s.autoNightDay===day)return;s.autoNightDay=day;s.intent='前往收银台，准备打开地下室。';let started=goPlace('counter',()=>{if(!s.ringActivated||s.time>=22)return;s.pose='using';s.scene='basement';s.enteredBasementTonight=true;s.position={x:50,y:75,place:'basement'};s.intent='在地下室制作药水。';let potion=data.inventory.find(x=>x.name==='轻盈药水');if(potion&&s.magic>=1){potion.qty++;s.magic--;s.energy=cap(s.energy-3);s.mood=cap(s.mood+5);note('米欧敲击机关进入地下室，制作了一瓶轻盈药水。')}});if(!started){s.autoNightDay=0;note('米欧暂时找不到通往收银台的路。')}};
+openBasement=function(){let s=data.state,x=s.position.x*8,y=s.position.y*4.8;if(s.scene==='basement')return;if(x<120||x>245||y<70||y>160){alert('请先走到杂货铺收银台旁。');return}if(!s.ringActivated||!(s.time>=20||s.time<1)){alert('需要当晚销售达标，且时间在 20:00 至次日 01:00。');return}if(!confirm('米欧敲击机关。要进入地下室吗？'))return;s.scene='basement';s.enteredBasementTonight=true;s.pose='standing';s.position={x:50,y:75,place:'basement'};s.intent='进入地下室。';note('米欧打开入口，进入地下室。');persist()};
+function simulationStep(){let s=data.state,before=s.time,oldHour=Math.floor(before+1e-7);s.simTick=(s.simTick||0)+1;s.time=Math.round((s.time+1/6)*60)/60;settleTime(before);let hour=Math.floor(s.time+1e-7);if(hour!==oldHour)autoHour(hour);if(nextPoseReset!==null&&s.simTick>=nextPoseReset&&!walking){if(s.pose==='using'||s.pose==='waving')s.pose='standing';nextPoseReset=null}reconcileRoutine();autoNight()}
+function setRunning(on){idleRunning=on;walkAccumulator=0;birdAccumulator=0;lastWallTime=performance.now();idleToggle.textContent=on?'暂停挂机':'继续挂机';idleStatus.textContent=on?'挂机中':'已暂停 · 可检查当前状态'}
+toggleIdle=function(){if(batchMode){batchCancel=true;idleStatus.textContent='正在停止多日测试……';return}setRunning(!idleRunning)};
+function stepOnce(){if(batchMode)return;setRunning(false);for(let i=0;i<600;i++)gamePulse();persistNormal();simulationReport.textContent='已推进 10 游戏分钟，当前为第 '+(data.state.day||1)+' 天 '+stamp()+'。'}
+function resetDemo(){if(batchMode){alert('请先停止多日测试。');return}if(!confirm('重置米欧的本地状态与记忆？'))return;setRunning(false);simAccumulator=0;gamePendingMs=0;routeJob=null;walking=false;nextPoseReset=null;routineKey='';data=JSON.parse(JSON.stringify(seed));data.state.position={x:30,y:15,place:'store'};data.state.scene='street';data.state.layoutVersion=2;data.state.pose='standing';data.state.day=1;persistNormal();simulationReport.textContent='已重置并暂停。'}
+function runDays(){if(batchMode){batchCancel=true;return}let count=Number(document.getElementById('testDays').value);if(!Number.isInteger(count)||count<1||count>30){alert('请输入 1–30 的整数天数。');return}setRunning(false);batchMode=true;batchCancel=false;batchButton.textContent='停止多日测试';let steps=count*144,done=0,initial={wealth:data.state.wealth,inventory:data.inventory.reduce((a,x)=>a+(x.type==='potion'?x.qty:0),0),day:data.state.day||1,time:stamp()};function chunk(){let limit=Math.min(done+120,steps);while(done<limit&&!batchCancel){for(let j=0;j<600;j++)gamePulse();done++}idleStatus.textContent='测试中 '+done+'/'+steps+' 步';if(done<steps&&!batchCancel){setTimeout(chunk,0);return}batchMode=false;batchButton.textContent='运行多日';setRunning(false);persistNormal();let potions=data.inventory.reduce((a,x)=>a+(x.type==='potion'?x.qty:0),0);simulationReport.textContent=(batchCancel?'已停止':'测试完成')+'：'+done+' 步（'+(done/144).toFixed(2)+' 天），从第 '+initial.day+' 天 '+initial.time+' 到第 '+(data.state.day||1)+' 天 '+stamp()+'；米欧财富变化 '+(data.state.wealth-initial.wealth).toFixed(1)+' na币，药水库存变化 '+(potions-initial.inventory)+'。';}chunk()}
+// 一次脉冲代表一游戏秒；倍率只控制每现实秒处理多少脉冲。
+function gamePulse(){simAccumulator+=1/600;if(simAccumulator>=1-1e-9){simAccumulator=Math.max(0,simAccumulator-1);simulationStep()}if(routeJob)advanceRoute();if(typeof birdClockPulse==='function')birdClockPulse()}
+setInterval(()=>{let now=performance.now(),elapsed=Math.min(1000,now-lastWallTime);lastWallTime=now;if(!idleRunning||batchMode||document.hidden||modal.classList.contains('show'))return;gamePendingMs+=elapsed*Number(clockSpeed.value);let pulses=Math.floor((gamePendingMs+1e-6)/1000);gamePendingMs-=pulses*1000;for(let i=0;i<pulses;i++)gamePulse();data.state.clockFraction=simAccumulator+gamePendingMs/600000;let sec=(Math.floor((data.state.time*3600+data.state.clockFraction*600)+1e-5)%86400+86400)%86400;if(pulses||sec!==lastClockSecond){persistNormal();lastClockSecond=sec}clock.textContent=String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec%3600/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},100);
+
+</script><script>
+/* 单人角色动作：显示与结算分离，动作时长随游戏时钟推进。 */
+function speechForState(s){
+ if(s.currentAction)return ({rest:'坐一会儿，缓缓劲。',read:'再读一会儿。',eat:'先好好吃饭。',sleep:'晚安……',sickRest:'身体不舒服，先休息。',organize:'把货架整理好。',think:'让我想一想。',inspect:'看看还剩什么。',pace:'今天的生意该怎么办？',make:'按配方慢慢来。',sell:'谢谢，正在结账。',tool:'仔细操作。',bookkeeping:'把账记清楚。',research:'再研究一下配方。',restock:'把货物搬进店里。'})[s.currentAction.id]||'先把这件事做好。';
+ if(s.pose==='walking')return walking&&routeJob?'先去'+routeJob.target.name+'。':'走一走。';
+ if(s.pose==='sleeping')return '晚安……';if(s.energy<25)return '有点累，需要休息。';if(s.health<40)return '身体不太舒服。';if(s.mood<25)return '今天心里有点沉。';if(s.mood<50)return '先慢慢把今天过完。';
+ if(s.scene==='basement')return s.magic?'试试这个配方。':'魔力用完了。';if(s.time>=18&&s.time<20)return s.ringActivated?'今天达标了。':'今天没有达到目标。';if(s.position.place==='store')return '欢迎，需要什么？';return (s.intent||'今天也要好好过日子。').slice(0,18);
+}
+const actionsOriginalRender=render,actionsOriginalReconcile=reconcileRoutine,actionsOriginalHour=autoHour,actionsOriginalNight=autoNight,actionsOriginalStep=simulationStep,actionsOriginalGo=goPlace,actionsOriginalMove=move;
+render=function(){actionsOriginalRender();let p=document.getElementById('actionProgress'),a=data.state.currentAction;if(p)p.textContent=a?'正在'+a.label+' · 剩余 '+a.remainingMinutes+' 游戏分钟':'当前没有进行中的手动动作'};
+reconcileRoutine=function(){if(!data.state.currentAction)actionsOriginalReconcile()};
+autoHour=function(hour){if(!data.state.currentAction)actionsOriginalHour(hour)};
+autoNight=function(){let s=data.state,day=s.day||1;if(s.currentAction||walking||s.scene==='basement'||!s.ringActivated||s.time<20||s.time>=22||s.autoNightDay===day)return;s.autoNightDay=day;s.intent='前往收银台，准备打开地下室。';if(!goPlace('counter',()=>{if(!s.ringActivated||s.time>=22)return;s.scene='basement';s.enteredBasementTonight=true;s.position={x:50,y:75,place:'basement'};note('米欧敲击机关，进入地下室。');if(s.magic>=1)beginAction('make','制作轻盈药水','using',30,{item:'轻盈药水',magicCost:1})})){s.autoNightDay=0;note('暂时找不到通往收银台的路。')}};
+goPlace=function(id,done){if(data.state.currentAction){note('请等当前动作完成后再移动。');persist();return false}let started=actionsOriginalGo(id,done);if(started&&placesV2[id])data.state.intent='前往'+placesV2[id].name+'。';return started};
+move=function(dx,dy){if(data.state.currentAction){note('请等当前动作完成后再移动。');persist();return}actionsOriginalMove(dx,dy)};
+function beginAction(id,label,pose,minutes,payload={}){let s=data.state;if(s.currentAction||walking){alert('米欧正在行动，请等当前动作完成。');return false}s.currentAction={id,label,pose,durationMinutes:minutes,remainingMinutes:minutes,...payload};s.pose=pose;s.intent=label;note('开始'+label+'，预计 '+minutes+' 游戏分钟。');persist();return true}
+eatAtTable=function(){let s=data.state;if((s.mealsEaten||0)>=mealLimit(s.mood)||s.wealth<10){note(s.wealth<10?'手头的钱不够买饭，这一餐先省下。':'根据当前心情，今天不再安排这一餐。');return false}return goPlace('dining',()=>beginAction('eat','用餐','eating',30))};
+function finishAction(a){let s=data.state;switch(a.id){
+ case 'rest':s.energy=cap(s.energy+1);break;case 'read':s.mood=cap(s.mood+1);break;
+ case 'eat':if(s.wealth>=10){s.wealth-=10;s.energy=cap(s.energy+20);s.mood=cap(s.mood+5);s.mealsEaten=(s.mealsEaten||0)+1}else note('用餐时余额不足，未发生消费。');break;
+ case 'sleep':s.energy=cap(s.energy+70);break;case 'sickRest':s.energy=cap(s.energy+20);s.health=cap(s.health+5);break;case 'think':case 'bookkeeping':s.energy=cap(s.energy-1);break;case 'research':s.energy=cap(s.energy-3);s.mood=cap(s.mood+3);break;case 'inspect':s.energy=cap(s.energy-2);break;case 'pace':s.energy=cap(s.energy-2);if(a.origin)s.position={...a.origin};break;
+ case 'restock':{let it=data.inventory.find(x=>x.name===a.item&&x.type==='stock');if(it&&s.wealth>=it.cost){s.wealth-=it.cost;it.qty++;s.energy=cap(s.energy-2);note('进货 '+it.name+' 1 件，花费 '+it.cost+' na币。')}else note('进货失败：商品或余额不足。');break}
+ case 'make':{let it=data.inventory.find(x=>x.name===a.item&&x.type==='potion');if(it&&s.magic>=a.magicCost){s.magic-=a.magicCost;s.energy=cap(s.energy-2);it.qty++;note('制作完成：'+a.item+'。')}else note('魔力不足，药水未制作。');break}
+ case 'sell':{let it=data.inventory.find(x=>x.name===a.item);if(it&&it.qty>0){it.qty--;s.wealth+=it.price;if(it.type!=='potion'){s.salesProgress++;s.energy=cap(s.energy-1)}note('售出 '+it.name+'，收入 '+it.price+' na币。')}else note('商品库存不足，未成交。');break}
+ }s.currentAction=null;s.pose=(a.id==='sleep'||a.id==='sickRest')?'sleeping':'standing';s.intent='完成'+a.label+'。';note('完成'+a.label+'。')}
+simulationStep=function(){let a=data.state.currentAction;actionsOriginalStep();if(a&&data.state.currentAction===a){a.remainingMinutes=Math.max(0,a.remainingMinutes-10);if(a.id==='pace'&&a.origin&&a.remainingMinutes>0){let p=a.origin,next={x:p.x+a.dx,y:p.y+a.dy};if(!blocked(next.x,next.y)&&traversable(p.x,p.y,next.x,next.y))data.state.position={...next,place:p.place}}if(a.remainingMinutes===0)finishAction(a)}};
+act=function(type){let s=data.state;if(s.currentAction||walking){alert('米欧正在行动，请等当前动作完成。');return}if(type==='wave'){s.pose='waving';s.intent='挥手打招呼。';nextPoseReset=(s.simTick||0)+1;note('米欧挥手打招呼。');persist();return}
+ if(type==='think')return beginAction('think','站立思考','standing',30);if(type==='inspect')return beginAction('inspect','查看货架','standing',30);if(type==='pace'){let p=s.position,dir=[[5,0],[-5,0],[0,5],[0,-5]].find(([dx,dy])=>!blocked(p.x+dx,p.y+dy)&&traversable(p.x,p.y,p.x+dx,p.y+dy));if(!dir){alert('附近没有可供踱步的空间。');return}return beginAction('pace','来回踱步','walking',12,{origin:{...p},dx:dir[0],dy:dir[1]})}if(type==='organize')return beginAction('organize','整理货架','using',30);if(type==='tool')return beginAction('tool','使用工具','using',12);if(type==='take'){s.pose='using';s.intent='拿取或放下物品。';nextPoseReset=(s.simTick||0)+1;note('拿取或放下物品。');persist();return}
+ if(type==='bookkeeping')return beginAction('bookkeeping','记账','sitting',30);if(type==='research')return goPlace('living',()=>beginAction('research','研究配方','reading',60));if(type==='sickRest')return goPlace('bedroom',()=>beginAction('sickRest','卧床休养','sleeping',120));if(type==='restock'){let it=data.inventory.find(x=>x.name===productChoice.value&&x.type==='stock');if(!it||it.cost==null||s.wealth<it.cost){alert('请选择可进货的普通商品，并确保余额足够。');return}return beginAction('restock','进货 '+it.name,'using',60,{item:it.name})}
+ if(type==='talk'){alert('单人版尚未连接其他角色；接入后才能进行交谈并更新亲密度。');return}
+ if(type==='rest')return goPlace('living',()=>beginAction('rest','坐下休息','sitting',30));
+ if(type==='read')return goPlace('living',()=>beginAction('read','阅读研究','reading',30));
+ if(type==='eat'){if((s.mealsEaten||0)>=mealLimit(s.mood)||s.wealth<10){alert('用餐次数已达上限或财富不足 10 na币。');return}return goPlace('dining',()=>beginAction('eat','用餐','eating',30))}
+ if(type==='sleep')return goPlace('bedroom',()=>beginAction('sleep','睡觉','sleeping',420));
+ if(type==='make'){let it=data.inventory.find(x=>x.name===productChoice.value&&x.type==='potion');if(!it){alert('请先选择一种药水。');return}let cost=['砖块扩建药水','血条药水'].includes(it.name)?2:1;if(s.scene!=='basement'||s.time<20||s.time>=22||!s.ringActivated||s.magic<cost){alert('需要在 20:00–22:00 进入地下室，戒指已激活且魔力足够。');return}return beginAction('make','制作'+it.name,'using',30,{item:it.name,magicCost:cost})}
+ if(type==='sell'){let it=data.inventory.find(x=>x.name===productChoice.value);if(!it||it.qty<1){alert('该商品库存不足。');return}if(it.type==='potion'?(s.time<22&&s.time>=1):(s.time<9||s.time>=18)){alert('不在该商品的营业时间。');return}return beginAction('sell','收银 · '+it.name,'using',6,{item:it.name})}
+};
+const galleryItems=[['站立','思考体力−1；五个货架各检查5分钟，完成后体力−2','standing'],['行走','前往店铺、家或社区；体力−1/时步','walking'],['坐下','休息 0.5 时步体力+1；阅读心情+1','reading'],['睡觉','夜间睡眠 7 时步体力+70；卧床休养 2 时步','sleeping'],['拿取 / 放下','整理货架 0.5 时步；属性不变','using'],['使用 / 操作','制药 0.5 时步，体力−2/瓶','using'],['挥手','打招呼、告别；不耗时','waving'],['来回踱步','未能进入地下室的晚上，踱步10游戏分钟，体力−2','pacing']];
+function paintActionGallery(){let host=document.getElementById('actionGallery');if(!host)return;host.innerHTML='';for(const [title,desc,pose] of galleryItems){let box=document.createElement('div');box.style.cssText='background:#f6eedf;border:1px solid #d9c9a9;border-radius:5px;padding:8px;text-align:center';let canvas=document.createElement('canvas');canvas.width=120;canvas.height=100;canvas.style.cssText='width:100%;max-width:120px;height:100px;image-rendering:pixelated';let c=canvas.getContext('2d');c.imageSmoothingEnabled=false;let frames={standing:[0,105,210,490],walking:[232,105,210,490],reading:[700,155,215,440],using:[1600,125,320,460],waving:[1920,105,250,490]};if(pose==='pacing'){if(typeof paintPaceGallery==='function'&&typeof miouSide!=='undefined'&&miouSide.complete&&miouSide.naturalWidth)paintPaceGallery(canvas)}else if(pose==='sleeping'){if(sleepSprite.complete&&sleepSprite.naturalWidth)c.drawImage(sleepSprite,188,56,572,1568,43,5,34,90);else{c.fillStyle='#eee1cd';c.fillRect(40,20,40,20);if(miouSprite.complete&&miouSprite.naturalWidth)c.drawImage(miouSprite,0,105,210,165,47,13,26,22);c.fillStyle='#a7766d';c.fillRect(40,37,40,44)}}else if(miouSprite.complete&&miouSprite.naturalWidth)c.drawImage(miouSprite,...frames[pose],39,4,42,90);box.appendChild(canvas);let label=document.createElement('div');label.textContent=title;label.style.fontWeight='bold';box.appendChild(label);let detail=document.createElement('small');detail.textContent=desc;box.appendChild(detail);host.appendChild(box)}}
+miouSprite.addEventListener('load',paintActionGallery);paintActionGallery();render();
+
+</script><script>
+/* 自动日程跨时段时取消过期路线和回调，手动动作不受此规则影响。 */
+const guardedRoutine=reconcileRoutine,guardedGo=goPlace,guardedBeginAction=beginAction,guardedStep=simulationStep,guardedSetClock=setClock;
+let planningRoutine=false;
+function routineSegment(){let s=data.state,h=s.time;return (s.day||1)+':'+(h<7||h>=23?'sleep':h<8?'morning':h<12?'work':h<13?'lunch':h<18?'work2':h<19?'settle':h<20?'dinner':h<22?'night':'late')}
+function cancelOldRoutine(){let key=routineSegment(),s=data.state,changed=false;if(routeJob&&routeJob.routineSegment&&routeJob.routineSegment!==key){routeJob=null;walking=false;walkAccumulator=0;s.pose='standing';routineKey='';changed=true;note('日程时段已变化，取消之前的自动路线。')}if(s.currentAction&&s.currentAction.routineSegment&&s.currentAction.routineSegment!==key){s.currentAction=null;s.pose='standing';routineKey='';changed=true;note('日程时段已变化，结束之前的自动活动。')}return changed}
+reconcileRoutine=function(){if(data.state.shelfInspection)return;planningRoutine=true;try{guardedRoutine()}finally{planningRoutine=false}};
+goPlace=function(id,done){let origin=planningRoutine?routineSegment():null;let arrived=done&&function(){if(origin&&origin!==routineSegment())return;let previous=planningRoutine;planningRoutine=!!origin;try{done()}finally{planningRoutine=previous}};let result=guardedGo(id,arrived);if(result&&origin&&routeJob)routeJob.routineSegment=origin;return result};
+beginAction=function(...args){let result=guardedBeginAction(...args);if(result&&planningRoutine&&data.state.currentAction)data.state.currentAction.routineSegment=routineSegment();return result};
+setClock=function(){let previous=data.state.time;guardedSetClock();if(data.state.time!==previous){simAccumulator=0;gamePendingMs=0;data.state.clockFraction=0;cancelOldRoutine();routineKey='';reconcileRoutine();persist()}};
+simulationStep=function(){cancelOldRoutine();guardedStep();if(cancelOldRoutine())reconcileRoutine()};
+reconcileRoutine();render();
+
+</script><script>
+/* 巡检按游戏秒计时：五个货架各停留 300 秒，行走和暂停沿用模拟器。 */
+const inspectionShelves=[
+ {id:'shelfDigital',name:'数码产品区',x:25,y:25},
+ {id:'shelfClothes',name:'服装配饰区',x:25,y:45},
+ {id:'shelfHousehold',name:'生活用品区',x:35,y:25},
+ {id:'shelfSnacks',name:'零食饮品区',x:35,y:35},
+ {id:'shelfFestival',name:'节庆用品区',x:35,y:50}
+];
+for(const shelf of inspectionShelves)placesV2[shelf.id]=shelf;
+const inspectionBaseAct=act,inspectionBaseGo=goPlace,inspectionBaseMove=move,inspectionBaseHour=autoHour,inspectionBaseNight=autoNight,inspectionBasePulse=gamePulse,inspectionBaseRender=render,inspectionBaseSpeech=speechForState,inspectionBaseOpen=openBasement;
+function inspectionTravel(){
+ const task=data.state.shelfInspection,shelf=task&&inspectionShelves[task.index];if(!shelf)return;
+ task.phase='walking';task.remainingSeconds=task.waitSeconds||300;data.state.intent='前往'+shelf.name+(task.kind==='organize'?'整理货架。':'检查货架。');
+ if(!inspectionBaseGo(shelf.id,()=>{
+  const current=data.state.shelfInspection;if(current!==task)return;
+  task.phase='checking';task.remainingSeconds=task.waitSeconds||300;data.state.pose='standing';
+  data.state.intent='正在'+(task.kind==='organize'?'整理':'检查')+shelf.name+'，停留 '+(task.remainingSeconds/60)+' 游戏分钟。';note('到达'+shelf.name+'，开始'+(task.kind==='organize'?'整理':'检查')+'货架。');
+ })){data.state.shelfInspection=null;data.state.pose='standing';routineKey='';note('暂时找不到前往'+shelf.name+'的路线，巡检已停止。');return false}
+ return true;
+}
+function beginShelfInspection(kind='inspect'){
+ let s=data.state;if(s.currentAction||walking||s.shelfInspection){alert('米欧正在行动，请等当前动作完成。');return false}
+ if(s.scene==='basement'){alert('请先返回杂货铺，再开始检查货架。');return false}
+ let organize=kind==='organize',waitSeconds=organize?360:300;s.shelfInspection={index:0,phase:'walking',remainingSeconds:waitSeconds,waitSeconds,kind};
+ note(organize?'开始依次整理五个货架，每个货架停留 6 游戏分钟。':'开始依次检查五个货架，每个货架停留 5 游戏分钟。');
+ let ok=inspectionTravel();persist();return ok;
+}
+act=function(type){if(data.state.shelfInspection){alert('米欧正在处理货架，请等结束后再操作。');return}if(type==='inspect'||type==='organize')return beginShelfInspection(type);return inspectionBaseAct(type)};
+goPlace=function(id,done){if(data.state.shelfInspection){note('米欧正在检查货架，请等巡检结束。');return false}return inspectionBaseGo(id,done)};
+move=function(dx,dy){if(data.state.shelfInspection)return;inspectionBaseMove(dx,dy)};
+autoHour=function(h){if(!data.state.shelfInspection)inspectionBaseHour(h)};
+autoNight=function(){if(!data.state.shelfInspection)inspectionBaseNight()};
+openBasement=function(){if(data.state.shelfInspection){alert('请等巡检结束后再打开地下室。');return}inspectionBaseOpen()};
+gamePulse=function(){
+ let task=data.state.shelfInspection,checking=task&&task.phase==='checking';inspectionBasePulse();
+ if(!checking||data.state.shelfInspection!==task||task.phase!=='checking')return;
+ task.remainingSeconds--;
+ if(task.remainingSeconds>0)return;
+ let shelf=inspectionShelves[task.index],category={shelfDigital:'数码产品',shelfClothes:'服装配饰',shelfHousehold:'生活用品',shelfSnacks:'零食饮品',shelfFestival:'节庆用品'}[shelf.id];
+ let stock=(data.inventory||[]).filter(item=>item.category===category&&item.type==='stock'),quantity=stock.reduce((sum,item)=>sum+(Number(item.qty)||0),0);
+ note('完成'+(task.kind==='organize'?'整理':'检查')+shelf.name+'：'+stock.length+' 种商品，库存共 '+quantity+' 件。');task.index++;
+ if(task.index<inspectionShelves.length){inspectionTravel();return}
+ let organize=task.kind==='organize';data.state.shelfInspection=null;if(!organize)data.state.energy=cap(data.state.energy-2);data.state.pose='standing';
+ data.state.intent=organize?'五个货架整理完毕。':'五个货架检查完毕。';note(organize?'五个货架全部整理完成。':'五个货架全部检查完成，体力 −2。');routineKey='';reconcileRoutine();
+};
+speechForState=function(s){let task=s.shelfInspection;if(task){let name=inspectionShelves[task.index]?.name||'货架';return task.phase==='walking'?'去'+name+'看看。':'正在'+(task.kind==='organize'?'整理':'检查')+name+'。'}return inspectionBaseSpeech(s)};
+render=function(){inspectionBaseRender();let task=data.state.shelfInspection,p=document.getElementById('actionProgress');if(task&&p){let n=inspectionShelves[task.index]?.name||'货架',sec=task.remainingSeconds;p.textContent=(task.kind==='organize'?'货架整理 ':'货架巡检 ')+(task.index+1)+'/5 · '+n+' · '+(task.phase==='walking'?'正在前往':'剩余 '+Math.floor(sec/60)+' 分 '+String(sec%60).padStart(2,'0')+' 秒')}};
+if(data.state.shelfInspection?.phase==='walking'){walking=false;routeJob=null;inspectionTravel()}
+render();
+
+</script><script>
+/* 上午自动巡检；未达标的晚上在店里来回踱步十分钟。 */
+const dailyBasePulse=gamePulse,dailyBaseRoutine=reconcileRoutine,dailyBaseAct=act,dailyBaseGo=goPlace,dailyBaseMove=move,dailyBaseHour=autoHour,dailyBaseNight=autoNight,dailyBaseSpeech=speechForState,dailyBaseRender=render,dailyBaseBeginInspection=beginShelfInspection,dailyBaseDraw=drawMiou;
+const miouSide=new Image();miouSide.src='assets/miou-side.png';miouSide.onload=()=>{drawScene();paintActionGallery()};
+function paintPaceGallery(canvas){
+ const c=canvas.getContext('2d');let phase=0,last=0;
+ function frame(now){if(!canvas.isConnected)return;if(!last)last=now;
+  if(idleRunning&&document.getElementById('animationEnabled').checked&&now-last>=500){phase=(phase+1)%4;last=now}
+  c.clearRect(0,0,canvas.width,canvas.height);c.imageSmoothingEnabled=false;let offset=[-12,0,12,0][phase];
+  c.save();c.translate(60+offset,50);if(phase>=2)c.scale(-1,1);c.drawImage(miouSide,328,68,536,1192,-20,-45,40,90);c.restore();requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame);
+}
+placesV2.pacingSpot={name:'杂货铺内的空地',x:25,y:55};
+function failedNight(){let s=data.state;return s.scene==='street'&&!!s.nightEvaluable&&!s.ringActivated&&(s.time>=20||s.time<1)}
+function eveningKey(){return (data.state.day||1)-(data.state.time<1?1:0)}
+beginShelfInspection=function(kind='inspect'){let ok=dailyBaseBeginInspection(kind);if(ok&&kind==='inspect')data.state.inspectionDay=data.state.day||1;return ok};
+function pacingTravel(task){
+ task.phase='walking';data.state.intent='前往杂货铺空地，来回踱步。';
+ if(!dailyBaseGo('pacingSpot',()=>{if(data.state.nightPace!==task)return;task.phase='pacing';task.remainingSeconds=600;task.step=0;task.direction='right';data.state.pose='pacing';data.state.intent='今晚无法进入地下室，在店里踱步。';note('米欧侧身来回踱步，持续 10 游戏分钟。')})){
+  data.state.nightPace=null;routineKey='';note('暂时找不到店内踱步的位置。');return false
+ }
+ return true;
+}
+function beginPacing(manual=false){
+ let s=data.state;if(!failedNight()){if(manual)alert('只有当晚无法进入地下室时，米欧才会在店里踱步。');return false}
+ if(s.shelfInspection||s.currentAction||walking||s.nightPace){if(manual)alert('米欧正在行动，请等当前动作完成。');return false}
+ let task=s.nightPace={phase:'walking',day:eveningKey(),remainingSeconds:600,step:0,direction:'right'};
+ if(!pacingTravel(task))return false;s.nightPaceDay=task.day;persist();return true;
+}
+function forceShelfInspection(){
+ let s=data.state;if(batchMode){alert('请先停止多日测试。');return}
+ if(s.scene==='basement'){alert('请先返回杂货铺，再开始巡检。');return}
+ routeJob=null;walking=false;walkAccumulator=0;s.currentAction=null;s.nightPace=null;s.shelfInspection=null;s.pose='standing';routineKey='';
+ note('按下立即巡检：停止当前动作，开始检查五个货架。');
+ if(!idleRunning)setRunning(true);
+ beginShelfInspection();persist();
+}
+reconcileRoutine=function(){
+ let s=data.state;if(s.nightPace)return;
+ if(failedNight()&&s.nightPaceDay!==eveningKey())return;
+ dailyBaseRoutine();
+};
+act=function(type){if(data.state.nightPace){alert('米欧正在踱步，请等他平静下来。');return}if(type==='pace')return beginPacing(true);return dailyBaseAct(type)};
+goPlace=function(id,done){if(data.state.nightPace){note('米欧正在踱步。');return false}return dailyBaseGo(id,done)};
+move=function(dx,dy){if(!data.state.nightPace)dailyBaseMove(dx,dy)};
+autoHour=function(h){if(!data.state.nightPace)dailyBaseHour(h)};
+autoNight=function(){if(!data.state.nightPace)dailyBaseNight()};
+function prepareDailyBehavior(){
+ let s=data.state,day=s.day||1;
+ if(s.nightPace&&!failedNight()){if(s.nightPace.phase==='walking'){routeJob=null;walking=false}s.nightPace=null;s.pose='standing';routineKey='';reconcileRoutine();return}
+ if(failedNight()&&s.nightPaceDay!==eveningKey()&&!s.nightPace&&!s.shelfInspection&&!s.currentAction){
+  if(walking&&routeJob?.routineSegment&&routeJob.id==='living'){routeJob=null;walking=false;s.pose='standing';routineKey=''}
+  if(!walking)beginPacing();
+  return;
+ }
+ if(s.time>=8&&s.time<18&&(s.time<12||s.time>=13)&&s.inspectionDay!==day&&!s.shelfInspection&&!s.nightPace&&!walking&&s.scene==='street'){
+  if(s.currentAction?.id==='organize'){s.currentAction=null;s.pose='standing';note('结束旧的原地整理动作，开始逐个检查货架。')}
+  if(!s.currentAction)beginShelfInspection();
+ }
+}
+gamePulse=function(){
+ let task=data.state.nightPace,pacing=task&&task.phase==='pacing';dailyBasePulse();
+ if(pacing&&data.state.nightPace===task&&task.phase==='pacing'){
+  task.remainingSeconds--;if(task.remainingSeconds%2===0){let pattern=[30,35,30,25],x=pattern[task.step%4];task.direction=x>data.state.position.x?'right':'left';data.state.position={x,y:55,place:'store'};task.step++}
+  if(task.remainingSeconds<=0){data.state.nightPace=null;data.state.energy=cap(data.state.energy-2);data.state.pose='standing';data.state.intent='踱步结束，准备休息。';note('米欧踱步 10 游戏分钟，体力 −2。');routineKey='';reconcileRoutine()}
+ }
+ prepareDailyBehavior();
+};
+speechForState=function(s){return s.nightPace?(s.nightPace.phase==='walking'?'今晚先留在店里。':'今天没能进去……怎么办？'):dailyBaseSpeech(s)};
+render=function(){dailyBaseRender();let task=data.state.nightPace,p=document.getElementById('actionProgress');if(task&&p)p.textContent=task.phase==='walking'?'前往店内空地踱步':'来回踱步 · 剩余 '+Math.floor(task.remainingSeconds/60)+' 分 '+String(task.remainingSeconds%60).padStart(2,'0')+' 秒'};
+drawMiou=function(c,s){
+ if(!s.nightPace||s.nightPace.phase!=='pacing'||!miouSide.complete||!miouSide.naturalWidth){dailyBaseDraw(c,s);return}
+ let x=s.position.x*8,y=s.position.y*4.8;c.save();c.translate(x,y);if(s.nightPace.direction==='left')c.scale(-1,1);c.drawImage(miouSide,328,68,536,1192,-13,-29,26,48);c.restore();
+ let words=speechForState(s);c.font='11px Microsoft YaHei';let bw=Math.min(160,c.measureText(words).width+14),bx=Math.max(2,Math.min(798-bw,x-bw/2)),by=Math.max(2,y-52);c.fillStyle='#fff9e9';c.fillRect(bx,by,bw,19);c.strokeStyle='#795a3e';c.strokeRect(bx,by,bw,19);c.fillStyle='#3b3329';c.fillText(words,bx+7,by+13)
+};
+if(data.state.nightPace?.phase==='walking'){walking=false;routeJob=null;if(failedNight())pacingTravel(data.state.nightPace);else data.state.nightPace=null}
+render();
+
+</script><script>
+/* 挂机日程的唯一调度入口。模拟每秒推进路线与短任务，10 分钟结算一次其他动作。 */
+const scheduleBasePulse=gamePulse,scheduleBaseRender=render;
+prepareDailyBehavior=function(){};
+cancelOldRoutine=function(){return false};
+note=function(text){
+ let s=data.state,day=s.day||1,seconds=((Math.floor(s.time*3600+simAccumulator*600+gamePendingMs/1000+1e-5)%86400)+86400)%86400;
+ let time=[Math.floor(seconds/3600),Math.floor(seconds%3600/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+ data.memory.unshift({day,time,text});data.memory=data.memory.slice(0,12);
+ data.eventLog.unshift({at:new Date().toISOString(),day,simulationTime:time,text});
+};
+function scheduleSlot(h){
+ if(h<7)return 'sleep';if(h<8)return 'morning';if(h<9)return 'prepare';
+ if(h<12)return 'workMorning';if(h<13)return 'lunch';if(h<17)return 'workAfternoon';
+ if(h<18)return 'salesReview';if(h<19)return 'settlement';if(h<20)return 'dinner';
+ if(h<22)return 'magic';if(h<23.5)return 'late';return 'bedtime';
+}
+function scheduleKey(){return (data.state.day||1)+':'+scheduleSlot(data.state.time)}
+function scheduleDone(key){return !!(data.state.scheduleDone||{})[key]}
+function markScheduleDone(key){let s=data.state;s.scheduleDone=s.scheduleDone||{};s.scheduleDone[key]=true;let day=s.day||1;for(let k of Object.keys(s.scheduleDone))if(Number(k.split(':')[0])<day-1)delete s.scheduleDone[k]}
+function stopScheduleMotion(){
+ let s=data.state;
+ if(routeJob){routeJob=null;walking=false}
+ if(s.shelfInspection){s.shelfInspection=null}
+ if(s.nightPace){s.nightPace=null}
+ if(s.currentAction){s.currentAction=null}
+ s.scheduleTask=null;s.pose='standing';routineKey='';
+}
+function enterScheduleSlot(key){
+ let s=data.state,old=s.scheduleKey;
+ if(old&&old!==key)stopScheduleMotion();
+ s.scheduleKey=key;
+ let slot=scheduleSlot(s.time);
+ if(s.scene==='basement'&&!['magic','late'].includes(slot)){
+  s.scene='street';s.position={x:30,y:15,place:'store'};s.pose='standing';note('米欧离开地下室，继续日常活动。')
+ }
+}
+function scheduleRoute(kind,id,after){
+ let s=data.state,key=scheduleKey(),task={key,kind,phase:'walking'};s.scheduleTask=task;
+ s.intent='前往'+(placesV2[id]?.name||'目的地')+'。';
+ let ok=goPlace(id,()=>{if(data.state.scheduleTask!==task||scheduleKey()!==key)return;task.phase='active';after(task)});
+ if(!ok){s.scheduleTask=null;s.intent='暂时无法到达目的地，稍后重试。';return false}
+ return true;
+}
+function scheduleWash(nextKind){
+ return scheduleRoute('wash','bathroom',task=>{task.kind='wash';task.next=nextKind;task.remainingSeconds=600;data.state.pose='washing';data.state.intent='在卫生间洗漱。'});
+}
+function scheduleEat(key){
+ let s=data.state;
+ if((s.mealsEaten||0)>=mealLimit(s.mood)||s.wealth<10){markScheduleDone(key);s.scheduleTask=null;s.intent=s.wealth<10?'余额不足，这一餐暂时省下。':'今天的用餐次数已达上限。';note(s.intent);return}
+ scheduleRoute('eat','dining',task=>{task.remainingSeconds=1800;data.state.pose='eating';data.state.intent='坐在餐厅吃饭。'});
+}
+function scheduleBed(){
+ scheduleRoute('sleep','bedroom',task=>{data.state.pose='sleeping';data.state.intent='躺在卧室的床上睡觉。';data.state.scheduleTask=null});
+}
+function scheduleCounter(text){
+ let s=data.state;
+ if(s.position.place==='store'&&s.position.x===30&&s.position.y===15&&!walking){s.pose='standing';s.intent=text;return}
+ if(scheduleRoute('counter','store',()=>{data.state.pose='standing';data.state.intent=text;data.state.scheduleTask=null}))s.intent='前往收银台：'+text;
+}
+function scheduleLiving(text){
+ let s=data.state;
+ if(s.position.place==='home'&&s.position.x===70&&s.position.y===40&&!walking){s.pose='reading';s.intent=text;return}
+ scheduleRoute('reading','living',()=>{data.state.pose='reading';data.state.intent=text;data.state.scheduleTask=null});
+}
+function scheduleMagic(key){
+ let s=data.state;
+ if(!s.ringActivated){
+  if(s.nightEvaluable&&s.nightPaceDay!==(s.day||1)){beginPacing();return}
+  scheduleCounter('今晚未达标，在杂货铺休息。');return
+ }
+ if(s.scene==='basement'){
+  if(scheduleDone(key)){s.intent='已制作药水，在地下室研究或休息。';return}
+  let task=s.scheduleTask={key,kind:'potion',phase:'active',remainingSeconds:1800};s.pose='using';s.intent='在地下室制作轻盈药水。';note('开始制作轻盈药水，需 30 游戏分钟。');return
+ }
+ scheduleRoute('enterBasement','counter',task=>{
+  if(!data.state.ringActivated||scheduleKey()!==key){data.state.scheduleTask=null;return}
+  data.state.scene='basement';data.state.position={x:50,y:75,place:'basement'};data.state.enteredBasementTonight=true;data.state.scheduleTask=null;data.state.pose='using';note('米欧在收银台旁敲击机关，进入地下室。');
+ });
+}
+function runSchedule(){
+ let s=data.state,key=scheduleKey(),slot=scheduleSlot(s.time);
+ if(s.scheduleKey!==key)enterScheduleSlot(key);
+ if(s.scheduleTask){
+  if(s.scheduleTask.kind==='inspection'&&!s.shelfInspection){markScheduleDone(key);s.scheduleTask=null}
+  else return
+ }
+ if(s.shelfInspection||s.nightPace||s.currentAction||walking)return;
+ if(slot==='sleep'){if(s.pose==='sleeping'&&s.position.place==='home'){s.intent='躺在卧室的床上睡觉。';return}scheduleBed();return}
+ if(slot==='morning'){if(!scheduleDone(key)){scheduleWash('eat');return}s.intent='早餐后稍作休息，准备出门。';return}
+ if(slot==='prepare'){
+  if(!scheduleDone(key)&&s.inspectionDay!==(s.day||1)&&s.time<8.5){if(beginShelfInspection())s.scheduleTask={key,kind:'inspection',phase:'active'};return}
+  if(!scheduleDone(key)){
+   if(s.inspectionDay!==(s.day||1)){s.inspectionSkippedKey=key;note('距离营业时间不足，今天不再开始完整巡检。')}
+   markScheduleDone(key)
+  }
+  scheduleCounter(s.inspectionSkippedKey===key?'巡检时间不足，在收银台准备营业。':'巡检完成，在收银台准备营业。');return
+ }
+ if(slot==='workMorning'||slot==='workAfternoon'){scheduleCounter('站在收银台后营业，接待顾客。');return}
+ if(slot==='lunch'||slot==='dinner'){if(!scheduleDone(key)){scheduleEat(key);return}s.intent=slot==='lunch'?'午餐后稍作休息。':'晚餐后稍作休息。';return}
+ if(slot==='salesReview'){scheduleCounter('在收银台检查今日销量。');return}
+ if(slot==='settlement'){scheduleCounter(s.ringActivated?'结算完成，今日达标，戒指已激活。':'结算完成，今日未达标，戒指未激活。');return}
+ if(slot==='magic'){scheduleMagic(key);return}
+ if(slot==='late'){if(s.scene==='basement'){s.intent='在地下室进行夜间交易或研究。';return}scheduleLiving('在客厅阅读，进行夜间自由活动。');return}
+ if(slot==='bedtime'){if(!scheduleDone(key)){scheduleWash('sleep');return}if(s.pose!=='sleeping')scheduleBed();else s.intent='躺在卧室的床上睡觉。'}
+}
+function completeScheduleTask(task){
+ let s=data.state,key=task.key;
+ if(scheduleKey()!==key||s.scheduleTask!==task)return;
+ if(task.kind==='wash'){
+  s.scheduleTask=null;if(task.next==='eat')scheduleEat(key);else{markScheduleDone(key);scheduleBed()}return
+ }
+ if(task.kind==='eat'){
+  if(s.wealth>=10&&(s.mealsEaten||0)<mealLimit(s.mood)){s.wealth-=10;s.energy=cap(s.energy+20);s.mood=cap(s.mood+5);s.mealsEaten=(s.mealsEaten||0)+1;note('坐在餐厅吃了一餐，花费 10 na币。')}
+  markScheduleDone(key);s.scheduleTask=null;s.pose='sitting';s.intent='用餐结束，稍作休息。';return
+ }
+ if(task.kind==='potion'){
+  let potion=data.inventory.find(x=>x.name==='轻盈药水');
+  if(potion&&s.magic>=1){potion.qty++;s.magic--;s.energy=cap(s.energy-2);note('制作完成：轻盈药水，消耗 1 点魔力。')}
+  else note('魔力不足，未制作药水。');
+  markScheduleDone(key);s.scheduleTask=null;s.pose='standing';s.intent='地下室工作告一段落。'
+ }
+}
+/* 原模块在时钟推进时调用这些入口，统一由当前日程处理。 */
+reconcileRoutine=function(){runSchedule()};
+autoNight=function(){};
+autoHour=function(hour){
+ let s=data.state;
+ if(hour>=1&&hour<=7&&s.pose==='sleeping'){s.energy=cap(s.energy+10);if(hour===7)s.health=cap(s.health+5)}
+ if(hour>=9&&hour<18&&hour!==12&&s.position.place==='store'&&!walking&&!s.shelfInspection&&!s.scheduleTask){
+  let stock=data.inventory.filter(x=>x.type==='stock'&&x.price!=null&&x.qty>0);
+  if(stock.length&&s.energy>0){let it=stock[Math.floor(simRandom()*stock.length)];it.qty--;s.wealth+=it.price;s.salesProgress++;s.energy=cap(s.energy-1);note('顾客买走了 '+it.name+'，收入 '+it.price+' na币。')}
+ }
+ if(hour===22&&s.scene==='basement'&&s.ringActivated){let p=data.inventory.find(x=>x.type==='potion'&&x.qty>0);if(p){p.qty--;s.wealth+=p.price;note('夜间售出 '+p.name+'，收入 '+p.price+' na币。')}}
+};
+gamePulse=function(){
+ runSchedule();let task=data.state.scheduleTask,active=task?.phase==='active'&&Number.isFinite(task.remainingSeconds);
+ scheduleBasePulse();
+ if(active&&data.state.scheduleTask===task&&scheduleKey()===task.key&&--task.remainingSeconds<=0)completeScheduleTask(task);
+ runSchedule();
+};
+setClock=function(){
+ let value=timeChoice.value;if(!/^\d\d:\d\d$/.test(value)){alert('请选择时间。');return}
+ let [h,m]=value.split(':').map(Number);if(h>23||m>59){alert('请选择有效时间。');return}
+ let s=data.state,before=s.time,target=h+m/60,wasRunning=idleRunning;stopScheduleMotion();s.scheduleKey=null;s.time=target;simAccumulator=0;gamePendingMs=0;s.clockFraction=0;
+ if(s.scheduleDone)delete s.scheduleDone[scheduleKey()];
+ if(scheduleSlot(target)==='prepare'){delete s.inspectionDay;delete s.inspectionSkippedKey}
+ if(scheduleSlot(target)==='magic')delete s.nightPaceDay;
+ if(target>=before)settleTime(before);else if(target>=1&&target<18){s.ringActivated=false;s.magic=0;s.settled=false;s.nightEvaluable=false}
+ note('手动调整时间至 '+value+'；只重新安排当前时段，不补算跳过的日程。');setRunning(wasRunning);runSchedule();persist();
+};
+render=function(){
+ scheduleBaseRender();let t=data.state.scheduleTask,p=document.getElementById('actionProgress');
+ if(t&&p&&t.phase==='active'&&Number.isFinite(t.remainingSeconds))p.textContent='当前日程 · '+(t.kind==='wash'?'洗漱':t.kind==='eat'?'用餐':t.kind==='potion'?'制作药水':t.kind)+' · 剩余 '+Math.floor(t.remainingSeconds/60)+' 分 '+String(t.remainingSeconds%60).padStart(2,'0')+' 秒';
+ let s=data.state,slot=scheduleSlot(s.time),labels={sleep:'夜间休息',morning:'起床与早餐',prepare:'营业准备',workMorning:'白天营业',lunch:'午餐与休息',workAfternoon:'白天营业',salesReview:'检查今日销量',settlement:'结算今日销售',dinner:'晚餐与自由活动',magic:s.ringActivated?'地下室工作时段':'今晚无法进入地下室',late:'夜间交易或自由活动',bedtime:'洗漱并准备睡觉'};
+ condition.textContent=labels[slot];let px=s.position.x*8,py=s.position.y*4.8;
+ if(s.scene==='street'&&px>20&&px<450&&py>35&&py<328)locationName.textContent='米欧杂货铺';
+ else if(s.scene==='street'&&px>515&&px<780&&py>35&&py<253)locationName.textContent='米欧的家';
+};
+/* 恢复旧存档时清除旧版未完成的自动路线，保留财富、库存、关系与记忆。 */
+if(data.state.scheduleVersion!==1){stopScheduleMotion();data.state.scheduleVersion=1;data.state.scheduleKey=null;data.state.scheduleDone={};delete data.state.inspectionDay}
+else {routeJob=null;walking=false;data.state.scheduleTask=null;data.state.scheduleKey=null}
+if(data.state.time>=18&&!data.state.settled){data.state.settled=true;data.state.nightEvaluable=true;data.state.ringActivated=data.state.salesProgress>=6;data.state.magic=data.state.ringActivated?5:0;note('根据今日销售恢复晚间结算状态。')}
+else if(data.state.time>=18&&data.state.settled&&data.state.nightEvaluable==null)data.state.nightEvaluable=true;
+runSchedule();render();
+
+</script></body></html>
